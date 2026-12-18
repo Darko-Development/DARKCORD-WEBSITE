@@ -214,3 +214,237 @@ setInterval(() => { if (!document.hidden) refreshAll(); }, 15 * 60 * 1000);
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && Date.now() - lastRefreshAt > 15 * 60 * 1000) refreshAll();
 });
+
+
+/* Fully interactive, browser-only DARKCORD installer concept. No OS or Discord actions are performed. */
+(() => {
+  const root = document.getElementById('installer-preview');
+  if (!root) return;
+
+  const shell = document.getElementById('installer-shell');
+  const panels = [...root.querySelectorAll('[data-installer-panel]')];
+  const stepButtons = [...root.querySelectorAll('[data-installer-step]')];
+  const actionButtons = [...root.querySelectorAll('[data-installer-action]')];
+  const clientButtons = [...root.querySelectorAll('[data-installer-client]')];
+  const backButton = document.getElementById('installer-back');
+  const nextButton = document.getElementById('installer-next');
+  const footerNote = document.getElementById('installer-footer-note');
+  const licenseCheck = document.getElementById('installer-license-accepted');
+  const actionHint = document.getElementById('installer-action-hint');
+  const clientPath = document.getElementById('installer-client-path');
+  const summaryAction = document.getElementById('installer-summary-action');
+  const summaryClient = document.getElementById('installer-summary-client');
+  const progressPanel = document.getElementById('installer-demo-progress');
+  const progressLabel = document.getElementById('installer-demo-progress-label');
+  const progressValue = document.getElementById('installer-demo-progress-value');
+  const progressFill = document.getElementById('installer-demo-progress-fill');
+  const progressLog = document.getElementById('installer-demo-log');
+  const closeMessage = document.getElementById('installer-closed-message');
+  const minimizeMessage = document.getElementById('installer-window-message');
+
+  const actionNames = {
+    install: 'Install Darkcord',
+    repair: 'Repair Darkcord',
+    uninstall: 'Uninstall Darkcord',
+    thirdparty: 'Uninstall Vencord/Equicord',
+    sync: 'Sync Plugins'
+  };
+  const actionHints = {
+    install: 'Install DARKCORD into a detected Discord client.',
+    repair: 'Refresh or restore an existing DARKCORD installation.',
+    uninstall: 'Remove DARKCORD from the selected Discord client.',
+    thirdparty: 'Remove Vencord or Equicord from the selected client.',
+    sync: 'Synchronize DARKCORD plugins for the selected client.'
+  };
+  const clientPaths = {
+    'Discord': 'C:\\Users\\Darko\\AppData\\Local\\Discord',
+    'Discord PTB': 'C:\\Users\\Darko\\AppData\\Local\\DiscordPTB',
+    'Discord Canary': 'C:\\Users\\Darko\\AppData\\Local\\DiscordCanary',
+    'Discord Development': 'C:\\Users\\Darko\\AppData\\Local\\DiscordDevelopment'
+  };
+
+  let currentStep = 2; // Mirrors the supplied reference screenshot: license complete, Mode active.
+  let selectedAction = 'install';
+  let selectedClient = 'Discord';
+  let demoTimer = null;
+  let demoRunning = false;
+
+  function updateFooter() {
+    backButton.disabled = currentStep === 1 || demoRunning;
+    nextButton.disabled = (currentStep === 1 && !licenseCheck.checked) || demoRunning;
+    nextButton.innerHTML = currentStep === 4
+      ? 'Run Preview <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5 12 8l-7 4.5Z"/></svg>'
+      : 'Next <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4"/></svg>';
+    if (currentStep === 1 && !licenseCheck.checked) {
+      footerNote.innerHTML = '<i></i><span>ACCEPT THE LICENSE TO CONTINUE</span>';
+    } else if (demoRunning) {
+      footerNote.innerHTML = '<i></i><span>RUNNING VISUAL PREVIEW</span>';
+    } else {
+      footerNote.innerHTML = '<i></i><span>PREVIEW · NO SYSTEM CHANGES</span>';
+    }
+  }
+
+  function renderStep(step) {
+    currentStep = Math.max(1, Math.min(4, step));
+    panels.forEach(panel => {
+      const active = Number(panel.dataset.installerPanel) === currentStep;
+      panel.classList.toggle('is-active', active);
+      panel.hidden = !active;
+    });
+    stepButtons.forEach(button => {
+      const buttonStep = Number(button.dataset.installerStep);
+      const active = buttonStep === currentStep;
+      const complete = buttonStep < currentStep || (buttonStep === 1 && licenseCheck.checked);
+      button.classList.toggle('is-active', active);
+      button.classList.toggle('is-complete', complete && !active);
+      button.setAttribute('aria-current', active ? 'step' : 'false');
+      const number = button.querySelector('.installer-step-number');
+      number.textContent = complete && !active ? '✓' : String(buttonStep);
+    });
+    if (currentStep === 4) {
+      summaryAction.textContent = actionNames[selectedAction];
+      summaryClient.textContent = selectedClient;
+    }
+    updateFooter();
+  }
+
+  function resetDemo() {
+    if (demoTimer) {
+      clearInterval(demoTimer);
+      demoTimer = null;
+    }
+    demoRunning = false;
+    progressPanel.hidden = true;
+    progressFill.style.width = '0%';
+    progressValue.textContent = '0%';
+    progressLabel.textContent = 'Preparing preview…';
+    progressLog.textContent = 'Waiting to start…';
+    updateFooter();
+  }
+
+  function startDemo() {
+    if (demoRunning) return;
+    resetDemo();
+    demoRunning = true;
+    progressPanel.hidden = false;
+    updateFooter();
+    nextButton.disabled = true;
+    backButton.disabled = true;
+    const label = selectedAction === 'install' ? 'Installing DARKCORD (simulation)…'
+      : selectedAction === 'repair' ? 'Repairing DARKCORD (simulation)…'
+      : selectedAction === 'uninstall' ? 'Removing DARKCORD (simulation)…'
+      : selectedAction === 'thirdparty' ? 'Removing third-party client mod (simulation)…'
+      : 'Synchronizing plugins (simulation)…';
+    const logs = [
+      'Initializing visual installer…',
+      `Selected target: ${selectedClient}`,
+      `Selected action: ${actionNames[selectedAction]}`,
+      'Rendering preview progress…',
+      'Demo finished — no system changes were made.'
+    ];
+    let progress = 0;
+    let logIndex = 0;
+    progressLabel.textContent = label;
+    progressLog.textContent = logs[0];
+    demoTimer = setInterval(() => {
+      progress = Math.min(100, progress + 5 + Math.floor(Math.random() * 8));
+      progressFill.style.width = `${progress}%`;
+      progressValue.textContent = `${progress}%`;
+      const desiredLog = Math.min(logs.length - 1, Math.floor(progress / 25));
+      if (desiredLog !== logIndex) {
+        logIndex = desiredLog;
+        progressLog.textContent += `\n${logs[logIndex]}`;
+      }
+      if (progress >= 100) {
+        clearInterval(demoTimer);
+        demoTimer = null;
+        demoRunning = false;
+        progressLabel.textContent = 'Preview complete';
+        progressLog.textContent += '\nComplete. Your device and Discord were not modified.';
+        nextButton.disabled = false;
+        backButton.disabled = false;
+        nextButton.innerHTML = 'Run Again <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4"/></svg>';
+        footerNote.innerHTML = '<i></i><span>DEMO COMPLETE · NOTHING INSTALLED</span>';
+      }
+    }, 170);
+  }
+
+  actionButtons.forEach(button => button.addEventListener('click', () => {
+    if (demoRunning) return;
+    selectedAction = button.dataset.installerAction;
+    actionButtons.forEach(option => {
+      const selected = option === button;
+      option.classList.toggle('is-selected', selected);
+      option.setAttribute('aria-pressed', String(selected));
+    });
+    actionHint.textContent = actionHints[selectedAction];
+    resetDemo();
+  }));
+
+  clientButtons.forEach(button => button.addEventListener('click', () => {
+    if (demoRunning) return;
+    selectedClient = button.dataset.installerClient;
+    clientButtons.forEach(option => {
+      const selected = option === button;
+      option.classList.toggle('is-selected', selected);
+      option.setAttribute('aria-pressed', String(selected));
+    });
+    clientPath.textContent = clientPaths[selectedClient];
+    resetDemo();
+  }));
+
+  stepButtons.forEach(button => button.addEventListener('click', () => {
+    if (demoRunning) return;
+    const requested = Number(button.dataset.installerStep);
+    if (requested > 1 && !licenseCheck.checked) {
+      renderStep(1);
+      return;
+    }
+    resetDemo();
+    renderStep(requested);
+  }));
+
+  licenseCheck.addEventListener('change', () => {
+    stepButtons[0].classList.toggle('is-complete', licenseCheck.checked && currentStep !== 1);
+    updateFooter();
+  });
+
+  backButton.addEventListener('click', () => {
+    if (currentStep > 1 && !demoRunning) {
+      resetDemo();
+      renderStep(currentStep - 1);
+    }
+  });
+  nextButton.addEventListener('click', () => {
+    if (demoRunning) return;
+    if (currentStep === 1) {
+      if (!licenseCheck.checked) return;
+      renderStep(2);
+      return;
+    }
+    if (currentStep === 4) {
+      startDemo();
+      return;
+    }
+    resetDemo();
+    renderStep(currentStep + 1);
+  });
+
+  document.getElementById('installer-minimize').addEventListener('click', () => {
+    root.classList.add('is-minimized');
+    document.getElementById('installer-window-message-text').textContent = 'The installer preview has been minimized.';
+  });
+  document.getElementById('installer-restore').addEventListener('click', () => root.classList.remove('is-minimized'));
+  document.getElementById('installer-close').addEventListener('click', () => {
+    root.classList.add('is-closed');
+    root.classList.remove('is-minimized');
+  });
+  document.getElementById('installer-reopen').addEventListener('click', () => root.classList.remove('is-closed'));
+
+  // Add a subtle pressed/active keyboard behavior to the fake window itself.
+  root.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && root.classList.contains('is-minimized')) root.classList.remove('is-minimized');
+  });
+
+  renderStep(2);
+})();

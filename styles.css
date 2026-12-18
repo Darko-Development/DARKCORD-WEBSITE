@@ -264,3 +264,156 @@
 @media (prefers-reduced-motion:reduce) {
   .installer-wallpaper, .installer-ambient { animation:none!important; }
 }
+
+
+/* Interactive installer simulation — faithful to the supplied DARKCORD window reference. */
+.installer-preview { height:440px; }
+.installer-titlebar-brand { font:700 10px var(--sans); letter-spacing:.015em; }
+.installer-window-version { margin-left:5px; color:rgba(226,211,255,.56); font:6px var(--mono); letter-spacing:.13em; }
+.installer-window-controls { gap:6px; }
+.installer-window-control { width:27px; height:21px; padding:0; border-radius:6px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.055); position:relative; cursor:pointer; }
+.installer-window-control:hover { background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.28); }
+.installer-window-control.control-minimize:before { content:""; position:absolute; height:1px; width:8px; left:9px; top:10px; background:#e6def2; }
+.installer-window-control.control-close:before,.installer-window-control.control-close:after { content:""; position:absolute; width:9px; height:1px; left:8px; top:9px; background:#e6def2; transform:rotate(45deg); }
+.installer-window-control.control-close:after { transform:rotate(-45deg); }
+.installer-window-control.control-close:hover { background:rgba(244,63,94,.22); border-color:rgba(251,113,133,.42); }
+.installer-step { width:100%; font-family:inherit; text-align:left; cursor:pointer; background:transparent; transition:background .16s ease,border-color .16s ease,opacity .16s ease; }
+.installer-step:hover { opacity:1; background:rgba(139,92,246,.12); }
+.installer-step.is-complete { opacity:.9; }
+.installer-step.is-complete .installer-step-number { color:#fff; background:rgba(124,58,237,.58); border-color:rgba(221,194,255,.44); }
+.installer-step.is-active { cursor:default; }
+.installer-owner-avatar { display:block; object-fit:cover; background:#160b26; padding:0; overflow:hidden; }
+.installer-owner-copy span { font-size:6px; letter-spacing:.015em; text-transform:none; }
+.installer-content { gap:0; }
+.installer-panel { display:none; flex:1; min-height:0; flex-direction:column; animation:installerPanelIn .2s ease both; }
+.installer-panel.is-active { display:flex; }
+.installer-panel[hidden] { display:none!important; }
+.installer-page-heading.compact { align-items:center; margin-bottom:12px; }
+.installer-page-heading.compact .installer-heading-copy h2 { font-size:16px; letter-spacing:-.025em; }
+.installer-page-heading.compact .installer-heading-copy p { margin-top:3px; font-size:8px; }
+.installer-action-list { display:grid; gap:7px; flex:1; align-content:start; min-height:0; }
+.installer-action-option { width:100%; min-height:39px; padding:6px 11px; display:flex; align-items:center; gap:10px; color:#e8e1f3; text-align:left; font:600 10px var(--sans); border-radius:9px; border:1px solid rgba(255,255,255,.13); background:rgba(10,7,18,.25); cursor:pointer; transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease; }
+.installer-action-option:hover { border-color:rgba(204,169,255,.43); background:rgba(100,61,151,.21); transform:translateY(-1px); }
+.installer-action-option.is-selected { border-color:rgba(224,195,255,.7); background:linear-gradient(105deg,rgba(107,49,169,.57),rgba(65,30,106,.5)); box-shadow:inset 0 1px rgba(255,255,255,.14),0 0 18px rgba(132,69,208,.12); }
+.installer-action-icon { width:24px; height:24px; flex:0 0 24px; display:grid; place-items:center; color:#eee5ff; }
+.installer-action-icon svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
+.installer-action-label { min-width:0; }
+.installer-action-check { margin-left:auto; width:17px; height:17px; display:grid; place-items:center; border:1px solid transparent; border-radius:50%; color:transparent; font-size:10px; }
+.installer-action-option.is-selected .installer-action-check { color:#fff; background:rgba(188,133,255,.3); border-color:rgba(225,202,255,.34); }
+.installer-selection-hint { margin-top:7px; min-height:12px; color:rgba(208,193,229,.63); font:7px var(--mono); }
+.installer-preview-footer { margin-top:auto; padding-top:11px; }
+.installer-footer-note { letter-spacing:.07em; white-space:nowrap; }
+.installer-footer-note i { background:#a58be3; box-shadow:0 0 7px rgba(166,139,227,.8); }
+.installer-footer-actions button { cursor:pointer; transition:background .16s ease,border-color .16s ease,transform .16s ease,opacity .16s ease; }
+.installer-footer-actions button:active { transform:translateY(1px); }
+.installer-back { opacity:1; }
+.installer-back:disabled { opacity:.38; cursor:default; }
+.installer-back:not(:disabled):hover { background:rgba(255,255,255,.11); border-color:rgba(255,255,255,.24); }
+.installer-next:hover { filter:brightness(1.12); box-shadow:0 6px 19px rgba(139,92,246,.4),inset 0 1px rgba(255,255,255,.25); }
+.installer-next:disabled { opacity:.42; cursor:not-allowed; filter:saturate(.5); }
+.installer-client-list { display:grid; gap:7px; flex:1; align-content:start; min-height:0; }
+.installer-client-option { width:100%; min-height:48px; padding:7px 10px; display:flex; align-items:center; gap:9px; text-align:left; color:#eae4f4; background:rgba(8,6,15,.27); border:1px solid rgba(255,255,255,.12); border-radius:9px; cursor:pointer; transition:all .16s ease; }
+.installer-client-option:hover { background:rgba(102,64,151,.19); border-color:rgba(201,166,255,.4); }
+.installer-client-option.is-selected { background:rgba(94,48,145,.35); border-color:rgba(212,179,255,.63); box-shadow:inset 0 1px rgba(255,255,255,.1); }
+.installer-client-logo { width:29px; height:29px; flex:0 0 29px; border-radius:8px; display:grid; place-items:center; font:800 15px Arial,sans-serif; color:white; background:#5865f2; box-shadow:0 3px 10px rgba(0,0,0,.22); }
+.installer-client-logo.ptb { background:#5865a9; }
+.installer-client-logo.canary { background:#e4a33e; color:#20150a; }
+.installer-client-logo.dev { background:#8d55dc; }
+.installer-client-copy { min-width:0; display:flex; flex-direction:column; gap:3px; }
+.installer-client-copy b { font-size:9px; font-weight:700; }
+.installer-client-copy small { color:#aa9bbd; font:6px var(--mono); }
+.installer-client-version { margin-left:auto; color:#bba6d4; font:6px var(--mono); letter-spacing:.1em; }
+.installer-client-radio { width:13px; height:13px; flex:0 0 13px; margin-left:2px; border:1px solid rgba(255,255,255,.35); border-radius:50%; position:relative; }
+.installer-client-option.is-selected .installer-client-radio { border-color:#d9baff; }
+.installer-client-option.is-selected .installer-client-radio:after { content:""; position:absolute; inset:3px; border-radius:50%; background:#dabaff; box-shadow:0 0 7px rgba(218,186,255,.7); }
+.installer-client-path { margin-top:8px; padding:8px 10px; display:grid; gap:4px; border:1px solid rgba(255,255,255,.1); border-radius:8px; background:rgba(4,3,10,.38); }
+.installer-path-label { color:#a98bcf; font:6px var(--mono); letter-spacing:.13em; }
+.installer-client-path code { color:#d9cde8; font:7px var(--mono); overflow-wrap:anywhere; }
+.installer-path-note { color:#7f748e; font:6px var(--mono); }
+.installer-summary-card { border:1px solid rgba(255,255,255,.12); border-radius:9px; background:rgba(5,4,12,.42); padding:5px 12px; }
+.installer-summary-row { min-height:34px; display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid rgba(255,255,255,.075); }
+.installer-summary-row:last-child { border:0; }
+.installer-summary-row span { color:#a48dbb; font:7px var(--mono); letter-spacing:.11em; }
+.installer-summary-row b { color:#f0e9fa; font-size:9px; text-align:right; }
+.installer-demo-note { display:flex; gap:9px; margin-top:10px; padding:9px 10px; border:1px solid rgba(183,148,242,.23); border-radius:9px; background:rgba(103,60,157,.15); }
+.installer-demo-note-icon { width:16px; height:16px; flex:0 0 16px; border:1px solid rgba(200,173,255,.56); border-radius:50%; display:grid; place-items:center; color:#d8c1ff; font:700 10px Georgia,serif; }
+.installer-demo-note b { display:block; color:#e9dcfb; font-size:8px; }
+.installer-demo-note p { margin:3px 0 0; color:#b4a6c6; font-size:7px; line-height:1.55; }
+.installer-demo-progress { margin-top:10px; padding:8px 10px; border:1px solid rgba(255,255,255,.12); border-radius:8px; background:rgba(5,4,12,.45); }
+.installer-demo-progress[hidden] { display:none!important; }
+.installer-demo-progress-head { display:flex; justify-content:space-between; color:#ddd0ef; font:7px var(--mono); margin-bottom:7px; }
+.installer-demo-progress-track { height:5px; overflow:hidden; border-radius:9px; background:rgba(255,255,255,.1); }
+.installer-demo-progress-track span { display:block; width:0; height:100%; border-radius:inherit; background:linear-gradient(90deg,#733bd0,#d59eff); box-shadow:0 0 9px rgba(180,121,255,.65); transition:width .24s ease; }
+.installer-demo-log { margin-top:7px; min-height:16px; color:#9f90b3; font:6px/1.55 var(--mono); white-space:pre-wrap; }
+.installer-window-message,.installer-closed-message { position:absolute; inset:35px 0 0; z-index:20; display:grid; place-items:center; background:rgba(5,3,12,.8); backdrop-filter:blur(12px); }
+.installer-window-message[hidden],.installer-closed-message[hidden] { display:none!important; }
+.installer-window-message-card,.installer-closed-card { width:min(270px,calc(100% - 32px)); padding:20px; display:flex; flex-direction:column; align-items:center; gap:8px; border:1px solid rgba(213,184,255,.28); border-radius:13px; background:rgba(18,10,31,.88); box-shadow:0 18px 50px rgba(0,0,0,.45); text-align:center; }
+.installer-window-message-card img,.installer-closed-card img { width:48px; height:48px; object-fit:contain; filter:drop-shadow(0 0 14px rgba(174,100,255,.28)); }
+.installer-window-message-card b,.installer-closed-card b { color:#fff; font-size:13px; }
+.installer-window-message-card span,.installer-closed-card span { color:#b4a6c6; font-size:9px; }
+.installer-window-message-card button,.installer-closed-card button { margin-top:6px; padding:8px 14px; border:1px solid rgba(224,195,255,.35); border-radius:7px; color:white; background:linear-gradient(135deg,#753bd1,#933fe1); font-size:9px; cursor:pointer; }
+.installer-preview.is-minimized .installer-shell { visibility:hidden; }
+.installer-preview.is-minimized .installer-window-message { display:grid; }
+.installer-preview.is-closed .installer-shell,.installer-preview.is-closed .installer-titlebar { visibility:hidden; }
+.installer-preview.is-closed .installer-closed-message { display:grid; inset:0; }
+.installer-preview-caption { display:flex; align-items:center; justify-content:center; gap:7px; margin:10px 0 0; color:rgba(184,170,205,.6); font:7px var(--mono); letter-spacing:.08em; text-align:center; }
+.caption-pulse { width:5px; height:5px; border-radius:50%; background:#ad7ae6; box-shadow:0 0 8px rgba(173,122,230,.65); }
+@keyframes installerPanelIn { from { opacity:.55; transform:translateY(3px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:1050px) {
+  .installer-preview { height:425px; }
+  .installer-action-option { min-height:37px; }
+  .installer-client-option { min-height:44px; }
+}
+@media(max-width:800px) {
+  .installer-preview { height:440px; }
+}
+@media(max-width:560px) {
+  .installer-preview { height:410px; }
+  .installer-titlebar-brand { font-size:7px; }
+  .installer-window-version { font-size:5px; }
+  .installer-window-control { width:21px; height:17px; }
+  .installer-window-control.control-minimize:before { left:6px; top:8px; }
+  .installer-window-control.control-close:before,.installer-window-control.control-close:after { left:5px; top:7px; }
+  .installer-step { min-height:31px; }
+  .installer-owner-avatar { width:24px; height:24px; flex-basis:24px; }
+  .installer-owner-copy span { font-size:4.5px; }
+  .installer-action-list { gap:5px; }
+  .installer-action-option { min-height:34px; gap:5px; padding:5px 6px; font-size:7px; }
+  .installer-action-icon { width:19px; height:19px; flex-basis:19px; }
+  .installer-action-icon svg { width:14px; height:14px; }
+  .installer-action-check { width:13px; height:13px; font-size:8px; }
+  .installer-selection-hint { font-size:5px; }
+  .installer-page-heading.compact .installer-heading-copy h2 { font-size:11px; }
+  .installer-page-heading.compact .installer-heading-copy p { font-size:6px; }
+  .installer-client-option { min-height:38px; padding:5px; gap:5px; }
+  .installer-client-logo { width:22px; height:22px; flex-basis:22px; font-size:12px; }
+  .installer-client-copy b { font-size:7px; }
+  .installer-client-copy small { font-size:4.7px; }
+  .installer-client-version { font-size:4.5px; }
+  .installer-summary-row { min-height:28px; }
+  .installer-summary-row span { font-size:5px; }
+  .installer-summary-row b { font-size:7px; }
+  .installer-demo-note { padding:7px; }
+  .installer-demo-note b { font-size:6px; }
+  .installer-demo-note p { font-size:5.4px; }
+  .installer-footer-note { font-size:4px; }
+  .installer-footer-actions button { min-width:45px; height:24px; font-size:6px; }
+  .installer-preview-caption { font-size:5px; }
+}
+
+/* Align the compact creator identity and title strip with the supplied installer screenshot. */
+.installer-titlebar { justify-content:flex-end; }
+.installer-titlebar-brand { display:none; }
+.installer-sidebar-footer { gap:5px; }
+.installer-owner-avatar { width:29px; height:29px; flex-basis:29px; }
+.installer-owner-copy { flex:1 1 auto; max-width:calc(100% - 58px); }
+.installer-owner-copy b,.installer-owner-copy span { max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+.installer-github-link { width:23px; height:23px; flex-basis:23px; }
+.installer-panel[data-installer-panel="2"] .installer-page-heading.compact .installer-heading-copy p { display:none; }
+@media(max-width:560px) {
+  .installer-sidebar-footer { gap:4px; }
+  .installer-owner-avatar { width:22px; height:22px; flex-basis:22px; }
+  .installer-owner-copy { max-width:calc(100% - 45px); }
+  .installer-owner-copy span { display:none; }
+  .installer-github-link { width:19px; height:19px; flex-basis:19px; }
+}
