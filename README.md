@@ -10,7 +10,7 @@ A no-build static website for the three DARKCORD project repositories. It is des
 
 ## Live release feeds
 
-The Pages workflow generates `releases.json` with GitHub's authenticated workflow token. It checks the newest published release for each repository and falls back to the newest tag. The browser reads only that static snapshot, so visitors never consume the public API rate limit. The workflow refreshes the snapshot every 15 minutes and also runs on pushes. The Refresh control reloads the current snapshot, and an open tab refreshes every 15 minutes.
+The Pages workflow generates `releases-v2.json` with GitHub's authenticated workflow token. It checks the newest published release for each repository and falls back to the newest tag. The browser reads only that static snapshot, so visitors never consume the public API rate limit. The workflow refreshes the snapshot every 15 minutes and also runs on pushes. The Refresh control reloads the current snapshot, and an open tab refreshes every 15 minutes.
 
 This is entirely client-side: no backend, API key, build process, external font, or third-party JavaScript dependency is required. The GitHub API's unauthenticated rate limit applies.
 
@@ -28,9 +28,9 @@ The three tool repositories do not need to contain the website code. Publishing 
 
 - `index.html` — page content and EULA presentation
 - `styles.css` — visual design and responsive layout
-- `script.js` — live GitHub release/tag integration
+- `release-feed.js` — live GitHub release/tag integration
 - `scripts/update-releases.mjs` — authenticated release snapshot generator
-- `releases.json` — generated release/tag snapshot served to the browser
+- `releases-v2.json` — generated release/tag snapshot served to the browser
 - `EULA.txt` — exact EULA text extracted from `installer-src/assets/license.txt` in the supplied DARKCORD source archive
 - `assets/` — the installer mascot icon, the creator’s Discord avatar fallback, Discord client icons, and repaired animated installer background
 

@@ -126,7 +126,7 @@ function setUnavailable(card, message) {
   setStatus(card, 'CHECK FAILED', 'error');
 }
 async function fetchReleaseSnapshot() {
-  const response = await fetch('releases.json', { cache: 'no-store' });
+  const response = await fetch('releases-v2.json', { cache: 'no-store' });
   if (!response.ok) {
     throw new Error(`Release snapshot responded with ${response.status}.`);
   }

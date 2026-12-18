@@ -62,4 +62,4 @@ const output = {
   repositories
 };
 
-await writeFile('releases.json', `${JSON.stringify(output, null, 2)}\n`);
+await writeFile('releases-v2.json', `${JSON.stringify(output, null, 2)}\n`);
