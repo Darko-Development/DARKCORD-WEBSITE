@@ -1,0 +1,11 @@
+{
+  "title": "DARKCORD",
+  "owner": "Darko-Development",
+  "repositories": [
+    "DARKCORD",
+    "DARKCORD-PHOENIX",
+    "DARKCORD-MOBILE"
+  ],
+  "release_source": "GitHub REST API",
+  "hosting": "GitHub Pages"
+}
