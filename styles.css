@@ -602,6 +602,7 @@ body.dc-preview-expanded {overflow:hidden}
 .dc-client-main:focus-visible { outline:2px solid rgba(216,180,254,.8); outline-offset:-2px; }
 .dc-client-icon { width:32px; height:32px; flex:0 0 32px; }
 .dc-client-icon img { width:32px; height:32px; object-fit:contain; }
+.dc-client-icon img.dc-phoenix-icon { filter:hue-rotate(140deg) saturate(1.8); }
 .dc-client-copy { display:flex; flex-direction:column; gap:3px; min-width:0; flex:1; overflow:hidden; }
 .dc-client-copy b { margin:0; color:#ece8f8; font-size:13px; font-weight:600; }
 .dc-client-copy small { color:#b0a8cb; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }

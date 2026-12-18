@@ -130,6 +130,10 @@
     canary: {
       name: 'Discord Canary', folder: 'DiscordCanary', path: '', found: false, selected: false,
       defaultParts: ['C:', 'Users', 'Darko', 'AppData', 'Local', 'DiscordCanary']
+    },
+    phoenix: {
+      name: 'Discord Phoenix', folder: 'DiscordPhoenix', path: '', found: false, selected: false,
+      defaultParts: ['C:', 'Users', 'Darko', 'AppData', 'Local', 'DiscordPhoenix']
     }
   };
 
@@ -361,16 +365,19 @@
       'C:\\Users': ['Darko', 'Public'],
       'C:\\Users\\Darko': ['AppData', 'Desktop', 'Documents', 'Downloads', 'Pictures'],
       'C:\\Users\\Darko\\AppData': ['Local', 'Roaming'],
-      'C:\\Users\\Darko\\AppData\\Local': ['Discord', 'DiscordPTB', 'DiscordCanary', 'Temp'],
+      'C:\\Users\\Darko\\AppData\\Local': ['Discord', 'DiscordPTB', 'DiscordCanary', 'DiscordPhoenix', 'Temp'],
       'C:\\Users\\Darko\\AppData\\Local\\Discord': ['app-1.0.9222', 'app-1.0.9201'],
       'C:\\Users\\Darko\\AppData\\Local\\DiscordPTB': ['app-1.0.9222', 'app-1.0.9201'],
       'C:\\Users\\Darko\\AppData\\Local\\DiscordCanary': ['app-1.0.9222', 'app-1.0.9201'],
+      'C:\\Users\\Darko\\AppData\\Local\\DiscordPhoenix': ['app-1.0.9222', 'app-1.0.9201'],
       'C:\\Users\\Darko\\AppData\\Local\\Discord\\app-1.0.9222': ['resources'],
       'C:\\Users\\Darko\\AppData\\Local\\Discord\\app-1.0.9201': ['resources'],
       'C:\\Users\\Darko\\AppData\\Local\\DiscordPTB\\app-1.0.9222': ['resources'],
       'C:\\Users\\Darko\\AppData\\Local\\DiscordPTB\\app-1.0.9201': ['resources'],
       'C:\\Users\\Darko\\AppData\\Local\\DiscordCanary\\app-1.0.9222': ['resources'],
-      'C:\\Users\\Darko\\AppData\\Local\\DiscordCanary\\app-1.0.9201': ['resources']
+      'C:\\Users\\Darko\\AppData\\Local\\DiscordCanary\\app-1.0.9201': ['resources'],
+      'C:\\Users\\Darko\\AppData\\Local\\DiscordPhoenix\\app-1.0.9222': ['resources'],
+      'C:\\Users\\Darko\\AppData\\Local\\DiscordPhoenix\\app-1.0.9201': ['resources']
     };
     if (p.endsWith('\\resources')) return [];
     return known[p] || [];
