@@ -1,8 +1,4 @@
 const OWNER = 'Darko-Development';
-const API_HEADERS = {
-  Accept: 'application/vnd.github+json',
-  'X-GitHub-Api-Version': '2022-11-28'
-};
 const cards = [...document.querySelectorAll('[data-repo]')];
 const syncMessage = document.getElementById('sync-message');
 const lastUpdated = document.getElementById('last-updated');
@@ -117,52 +113,46 @@ function renderRelease(card, repo, release) {
   notes.textContent = 'Release notes ↗';
   assets.append(notes);
 }
-async function githubJson(url) {
-  const response = await fetch(url, { headers: API_HEADERS, cache: 'no-store' });
-  if (response.status === 403 || response.status === 429) {
-    const error = new Error('GitHub API rate limit reached.');
-    error.rateLimit = true;
-    throw error;
-  }
+function setUnavailable(card, message) {
+  const version = card.querySelector('[data-role="version"]');
+  const date = card.querySelector('[data-role="date"]');
+  const primary = card.querySelector('[data-role="primary"]');
+  const assets = card.querySelector('[data-role="assets"]');
+  version.textContent = 'Release feed unavailable';
+  date.textContent = message;
+  card.querySelector('[data-role="note"]').textContent = '';
+  assets.replaceChildren();
+  disableLink(primary, 'Release unavailable');
+  setStatus(card, 'CHECK FAILED', 'error');
+}
+async function fetchReleaseSnapshot() {
+  const response = await fetch('releases.json', { cache: 'no-store' });
   if (!response.ok) {
-    const error = new Error(`GitHub responded with ${response.status}.`);
-    error.status = response.status;
-    throw error;
+    throw new Error(`Release snapshot responded with ${response.status}.`);
   }
   return response.json();
 }
-async function loadRepository(card) {
+function loadRepository(card, snapshot) {
   const repo = card.dataset.repo;
-  const base = `https://api.github.com/repos/${OWNER}/${repo}`;
-  try {
-    const releases = await githubJson(`${base}/releases?per_page=1`);
-    if (Array.isArray(releases) && releases.length) {
-      const release = releases.find(item => !item.draft);
-      if (release) {
-        renderRelease(card, repo, release);
-        return 'release';
-      }
-    }
-    const tags = await githubJson(`${base}/tags?per_page=1`);
-    if (Array.isArray(tags) && tags.length) {
-      renderTag(card, repo, tags[0]);
-      return 'tag';
-    }
+  const record = snapshot.repositories?.[repo];
+  if (!record) {
+    setUnavailable(card, 'No release snapshot was found for this repository.');
+    return 'error';
+  }
+  if (record.source === 'release' && record.release) {
+    renderRelease(card, repo, record.release);
+    return 'release';
+  }
+  if (record.source === 'tag' && record.tag) {
+    renderTag(card, repo, record.tag);
+    return 'tag';
+  }
+  if (record.source === 'empty') {
     setEmpty(card, 'No published release or tag yet.');
     return 'empty';
-  } catch (error) {
-    const version = card.querySelector('[data-role="version"]');
-    const date = card.querySelector('[data-role="date"]');
-    const primary = card.querySelector('[data-role="primary"]');
-    const assets = card.querySelector('[data-role="assets"]');
-    version.textContent = error.status === 404 ? 'Repository not found' : 'Release feed unavailable';
-    date.textContent = error.rateLimit ? 'GitHub API rate limit reached. Try again shortly.' : error.message;
-    card.querySelector('[data-role="note"]').textContent = '';
-    assets.replaceChildren();
-    disableLink(primary, 'Release unavailable');
-    setStatus(card, 'CHECK FAILED', 'error');
-    return error.rateLimit ? 'limited' : 'error';
   }
+  setUnavailable(card, 'The release snapshot has an unsupported format.');
+  return 'error';
 }
 async function refreshAll() {
   if (isRefreshing) return;
@@ -176,14 +166,25 @@ async function refreshAll() {
       card.querySelector('[data-role="version"]').textContent = 'Checking GitHub…';
     }
   });
-  const results = await Promise.all(cards.map(loadRepository));
+  let snapshot;
+  try {
+    snapshot = await fetchReleaseSnapshot();
+  } catch (error) {
+    cards.forEach(card => setUnavailable(card, error.message));
+    syncMessage.textContent = 'The release snapshot is unavailable. Try refreshing shortly.';
+    refreshButton.disabled = false;
+    refreshButton.innerHTML = 'Refresh <span>↻</span>';
+    isRefreshing = false;
+    return;
+  }
+  const results = cards.map(card => loadRepository(card, snapshot));
   const counts = results.reduce((acc, result) => (acc[result] = (acc[result] || 0) + 1, acc), {});
   const checked = new Date();
   lastUpdated.textContent = `LAST CHECK: ${checked.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
   lastRefreshAt = checked.getTime();
   const live = (counts.release || 0) + (counts.tag || 0);
-  if (counts.limited || counts.error) {
-    syncMessage.textContent = `${live} of 3 repositories returned release data. GitHub may be rate limiting requests.`;
+  if (counts.error) {
+    syncMessage.textContent = `${live} of 3 repositories returned release data. Some snapshot entries are unavailable.`;
   } else if (counts.empty === 3) {
     syncMessage.textContent = 'All three repositories are connected. Waiting for the first tags or releases.';
   } else {

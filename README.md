@@ -10,7 +10,7 @@ A no-build static website for the three DARKCORD project repositories. It is des
 
 ## Live release feeds
 
-`script.js` queries GitHub's public REST API for each repository. It first checks the newest published release (`/releases?per_page=1`); when there is no published release, it checks the repository tags (`/tags?per_page=1`). The website shows the release tag, date, release page, and available asset links. If a repository has no published release, it falls back to the newest tag and offers a source ZIP. If there is no tag yet, it shows an awaiting-release state. The Refresh control rechecks all three feeds, and an open tab refreshes every 15 minutes.
+The Pages workflow generates `releases.json` with GitHub's authenticated workflow token. It checks the newest published release for each repository and falls back to the newest tag. The browser reads only that static snapshot, so visitors never consume the public API rate limit. The workflow refreshes the snapshot every 15 minutes and also runs on pushes. The Refresh control reloads the current snapshot, and an open tab refreshes every 15 minutes.
 
 This is entirely client-side: no backend, API key, build process, external font, or third-party JavaScript dependency is required. The GitHub API's unauthenticated rate limit applies.
 
@@ -29,6 +29,8 @@ The three tool repositories do not need to contain the website code. Publishing 
 - `index.html` — page content and EULA presentation
 - `styles.css` — visual design and responsive layout
 - `script.js` — live GitHub release/tag integration
+- `scripts/update-releases.mjs` — authenticated release snapshot generator
+- `releases.json` — generated release/tag snapshot served to the browser
 - `EULA.txt` — exact EULA text extracted from `installer-src/assets/license.txt` in the supplied DARKCORD source archive
 - `assets/` — the installer mascot icon, the creator’s Discord avatar fallback, Discord client icons, and repaired animated installer background
 
