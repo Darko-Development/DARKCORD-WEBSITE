@@ -182,7 +182,7 @@
     card.classList.toggle('is-selected', client.selected);
     card.classList.toggle('is-unavailable', !client.found);
     card.classList.toggle('is-available', client.found);
-    toggle.disabled = !client.found;
+    toggle.disabled = false;
     toggle.setAttribute('aria-pressed', String(client.selected));
     if (description) description.textContent = client.found ? client.path : 'Not Found';
   }
@@ -310,14 +310,20 @@
     });
   });
 
-  // Version rows start disabled when the installer cannot find a client path.
-  // Browsing simulates selecting a valid resources directory.
+  // Clicking a version uses a simulated default resources directory.
+  // Browse remains available for choosing another simulated path.
   clientToggleButtons.forEach(button => {
     button.addEventListener('click', () => {
       const key = button.dataset.clientToggle;
       const client = clients[key];
-      if (!client || !client.found) return;
-      client.selected = !client.selected;
+      if (!client) return;
+      if (!client.found) {
+        client.path = pathText([...client.defaultParts, 'app-1.0.9222', 'resources']);
+        client.found = true;
+        client.selected = true;
+      } else {
+        client.selected = !client.selected;
+      }
       updateClientCard(key);
       updateFooter();
     });
