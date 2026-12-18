@@ -47,55 +47,52 @@
           <div class="hero-meta"><span class="meta-lock"><span></span> OPEN SOURCE</span><i></i><span>NO ACCOUNTS. NO PAYWALLS.</span></div>
         </div>
 
-        <div class="installer-preview" id="installer-preview" aria-label="Interactive visual simulation of the DARKCORD installer">
-          <div class="installer-wallpaper" aria-hidden="true"></div>
-          <div class="installer-ambient" aria-hidden="true"></div>
-          <div class="installer-titlebar">
-            <div class="installer-titlebar-brand">
-              <img src="assets/darkcord-icon.png" alt="">
-              <span>Darkcord Installer</span>
-              <small class="installer-window-version">PREVIEW</small>
-            </div>
-            <div class="installer-window-controls">
-              <button class="installer-window-control control-minimize" type="button" id="installer-minimize" aria-label="Minimize installer preview" title="Minimize"></button>
-              <button class="installer-window-control control-close" type="button" id="installer-close" aria-label="Close installer preview" title="Close"></button>
-            </div>
-          </div>
+        <div class="installer-preview" id="installer-preview" aria-label="Interactive browser preview of the DARKCORD installer">
+          <div class="dc-installer-stage" id="dc-installer-stage">
+            <div class="dc-wallpaper" aria-hidden="true"></div>
+            <div class="dc-ambient-glow" aria-hidden="true"></div>
+            <canvas class="dc-star-canvas" id="dc-star-canvas" aria-hidden="true"></canvas>
 
-          <div class="installer-shell" id="installer-shell">
-            <aside class="installer-sidebar">
-              <div class="installer-wordmark">DARKCORD</div>
-              <nav class="installer-step-rail" aria-label="Installer steps">
-                <button class="installer-step is-complete" type="button" data-installer-step="1" aria-label="Step 1: License">
-                  <span class="installer-step-number" aria-hidden="true">✓</span><span>LICENSE</span>
+            <header class="dc-titlebar" aria-label="Installer window controls">
+              <div class="dc-window-controls">
+                <button type="button" class="dc-window-button" id="dc-minimize" aria-label="Minimize" title="Minimize">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14"/></svg>
                 </button>
-                <button class="installer-step is-active" type="button" data-installer-step="2" aria-current="step" aria-label="Step 2: Mode">
-                  <span class="installer-step-number" aria-hidden="true">2</span><span>MODE</span>
+                <button type="button" class="dc-window-button" id="dc-close" aria-label="Close" title="Close">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
                 </button>
-                <button class="installer-step" type="button" data-installer-step="3" aria-label="Step 3: Client">
-                  <span class="installer-step-number" aria-hidden="true">3</span><span>CLIENT</span>
-                </button>
-                <button class="installer-step" type="button" data-installer-step="4" aria-label="Step 4: Install">
-                  <span class="installer-step-number" aria-hidden="true">4</span><span>INSTALL</span>
-                </button>
-              </nav>
-              <div class="installer-sidebar-footer">
-                <img class="installer-owner-avatar" src="assets/darkcord-profile-avatar.png" alt="Darko's DARKCORD profile picture">
-                <div class="installer-owner-copy"><b>Darko</b><span>@darko.develop…</span></div>
-                <a class="installer-github-link" href="https://github.com/Darko-Development/DARKCORD" target="_blank" rel="noopener noreferrer" aria-label="Darko Development on GitHub" title="GitHub">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.12.08 1.72 1.15 1.72 1.15 1 1.7 2.61 1.2 3.25.91.1-.72.39-1.2.71-1.48-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.77 1.15 2.99 0 4.29-2.62 5.23-5.11 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
-                </a>
               </div>
-            </aside>
+            </header>
 
-            <div class="installer-content-pane">
-              <div class="installer-content">
-                <section class="installer-panel" data-installer-panel="1" hidden>
-                  <div class="installer-page-heading">
-                    <div class="installer-page-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3h8l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6"/><path d="M15 3v5h5M8 12h8M8 16h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-                    <div class="installer-heading-copy"><div class="installer-overline">DARKCORD INSTALLER <span>STEP 01 / 04</span></div><h2>License Agreement</h2><p>Review the agreement before continuing.</p></div>
-                  </div>
-                  <div class="installer-license-box"><div class="installer-license-scroll"><pre>End-User License Agreement (EULA) for Darkcord
+            <div class="dc-shell" id="dc-shell">
+              <aside class="dc-sidebar">
+                <div class="dc-brand"><div class="dc-brand-name">DARKCORD</div></div>
+                <nav class="dc-step-rail" aria-label="Installer progress">
+                  <div class="dc-step" data-step-indicator="1"><span class="dc-step-num">1</span><span class="dc-step-title">LICENSE</span></div>
+                  <div class="dc-step" data-step-indicator="2"><span class="dc-step-num">2</span><span class="dc-step-title">MODE</span></div>
+                  <div class="dc-step" data-step-indicator="3"><span class="dc-step-num">3</span><span class="dc-step-title">CLIENT</span></div>
+                  <div class="dc-step" data-step-indicator="4"><span class="dc-step-num">4</span><span class="dc-step-title">INSTALL</span></div>
+                </nav>
+                <div class="dc-sidebar-bottom">
+                  <a class="dc-owner-card" href="https://github.com/Darko-Development" target="_blank" rel="noopener noreferrer" aria-label="Open Darko Development GitHub profile">
+                    <img class="dc-owner-avatar" id="dc-owner-avatar" src="assets/discord-profile-reference.png" alt="Darko's Discord profile picture" referrerpolicy="no-referrer">
+                    <span class="dc-owner-copy"><b>Darko</b><small>@Darko-Development</small></span>
+                  </a>
+                  <a class="dc-github-link" href="https://github.com/Darko-Development/DARKCORD" target="_blank" rel="noopener noreferrer" aria-label="Darko Development on GitHub" title="GitHub">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.12.08 1.72 1.15 1.72 1.15 1 1.7 2.61 1.2 3.25.91.1-.72.39-1.2.71-1.48-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.77 1.15 2.99 0 4.29-2.62 5.23-5.11 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+                  </a>
+                </div>
+              </aside>
+
+              <div class="dc-content-pane">
+                <div class="dc-sections">
+                  <section class="dc-page" data-page="1" hidden>
+                    <div class="dc-page-header">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6.25a1 1 0 1 1-2 0a1 1 0 0 1 2 0z"/><path d="M13.032 2.325a1.75 1.75 0 0 0-2.064 0L3.547 7.74c-.978.713-.473 2.26.736 2.26H4.5v5.8A2.75 2.75 0 0 0 3 18.25v1.5c0 .413.336.75.75.75h16.5a.75.75 0 0 0 .75-.75v-1.5a2.75 2.75 0 0 0-1.5-2.45V10h.217c1.21 0 1.713-1.547.736-2.26l-7.421-5.416zm-1.18 1.211a.25.25 0 0 1 .295 0L18.95 8.5H5.05l6.803-4.964zM18 10v5.5h-2V10h2zm-3.5 0v5.5h-1.75V10h1.75zm-3.25 0v5.5H9.5v-5.5h1.75zm-5.5 7h12.5c.69 0 1.25.56 1.25 1.25V19h-15v-.75c0-.69.56-1.25 1.25-1.25zM6 15.5V10h2v5.5H6z"/></svg>
+                      <span>License Agreement</span>
+                    </div>
+                    <article class="dc-license-display">
+                      <div class="dc-license-scroll" id="dc-license-scroll" tabindex="0"><pre>End-User License Agreement (EULA) for Darkcord
 Effective Date: December 18, 2026
 Official Repository: https://github.com/Darko-Development/DARKCORD
 
@@ -133,71 +130,144 @@ Your rights under this agreement continue automatically as long as you follow it
 Darkcord is provided &quot;as is,&quot; without warranty of any kind, express or implied, including without limitation any warranties of merchantability, fitness for a particular purpose, uptime, compatibility, or non-infringement. You use the Software and any third-party or modified builds entirely at your own risk.
 
 7. Limitation of Liability
-To the maximum extent permitted by law, Darko Development, the authors, and contributors shall not be liable for any direct, indirect, incidental, special, consequential, or punitive damages—including loss of data, account actions, service interruptions, or any other losses—arising from the use of or inability to use the Software.</pre></div><div class="installer-license-scrollfade" aria-hidden="true"></div></div>
-                  <label class="installer-acceptance"><input type="checkbox" id="installer-license-accepted" checked><span class="installer-custom-check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8.2 2.8 2.7 6.2-6.1"/></svg></span><span>I accept the license agreement.</span></label>
-                </section>
+To the maximum extent permitted by law, Darko Development, the authors, and contributors shall not be liable for any direct, indirect, incidental, special, consequential, or punitive damages—including loss of data, account actions, service interruptions, or any other losses—arising from the use of or inability to use the Software.</pre></div>
+                      <div class="dc-copy-wrap"><button type="button" class="dc-copy-button" id="dc-copy-license">Copy</button></div>
+                    </article>
+                    <label class="dc-license-check"><input type="checkbox" id="dc-license-accepted" checked><span class="dc-checkmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></span><span>I accept the license agreement.</span></label>
+                  </section>
 
-                <section class="installer-panel is-active" data-installer-panel="2">
-                  <div class="installer-page-heading compact">
-                    <div class="installer-page-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="15" cy="7" r="2" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="17" r="2" stroke="currentColor" stroke-width="1.7"/></svg></div>
-                    <div class="installer-heading-copy"><h2>Choose an Action</h2><p>Select what you want the DARKCORD installer to do.</p></div>
-                  </div>
-                  <div class="installer-action-list" role="group" aria-label="Choose installer action">
-                    <button type="button" class="installer-action-option is-selected" data-installer-action="install" aria-pressed="true"><span class="installer-action-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></span><span class="installer-action-label">Install Darkcord</span><span class="installer-action-check">✓</span></button>
-                    <button type="button" class="installer-action-option" data-installer-action="repair" aria-pressed="false"><span class="installer-action-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4l-3 3-3-3 3-3Z"/></svg></span><span class="installer-action-label">Repair Darkcord</span><span class="installer-action-check">✓</span></button>
-                    <button type="button" class="installer-action-option" data-installer-action="uninstall" aria-pressed="false"><span class="installer-action-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14M10 11v6m4-6v6"/></svg></span><span class="installer-action-label">Uninstall Darkcord</span><span class="installer-action-check">✓</span></button>
-                    <button type="button" class="installer-action-option" data-installer-action="thirdparty" aria-pressed="false"><span class="installer-action-icon"><svg viewBox="0 0 24 24"><path d="M12 3v10m-4-4 4 4 4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></span><span class="installer-action-label">Uninstall Vencord/Equicord</span><span class="installer-action-check">✓</span></button>
-                    <button type="button" class="installer-action-option" data-installer-action="sync" aria-pressed="false"><span class="installer-action-icon"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5.6 9A7 7 0 0 1 18 6l2 1M4 17l2-1a7 7 0 0 0 12.4-3"/></svg></span><span class="installer-action-label">Sync Plugins</span><span class="installer-action-check">✓</span></button>
-                  </div>
-                  <div class="installer-selection-hint" id="installer-action-hint">Install DARKCORD into a detected Discord client.</div>
-                </section>
+                  <section class="dc-page is-active" data-page="2">
+                    <div class="dc-page-header">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.75 13.5C10.2869 13.5 11.5747 14.5668 11.9131 16.0003L21.25 16C21.6642 16 22 16.3358 22 16.75C22 17.1297 21.7178 17.4435 21.3518 17.4932L21.25 17.5L11.9129 17.5007C11.5741 18.9337 10.2866 20 8.75 20C7.21345 20 5.92594 18.9337 5.58712 17.5007L2.75 17.5C2.33579 17.5 2 17.1642 2 16.75C2 16.3703 2.28215 16.0565 2.64823 16.0068L2.75 16L5.58688 16.0003C5.92534 14.5668 7.21309 13.5 8.75 13.5ZM15.25 4C16.7869 4 18.0747 5.06682 18.4131 6.50034L21.25 6.5C21.6642 6.5 22 6.83579 22 7.25C22 7.6297 21.7178 7.94349 21.3518 7.99315L21.25 8L18.4129 8.00066C18.0741 9.43368 16.7866 10.5 15.25 10.5C13.7134 10.5 12.4259 9.43368 12.0871 8.00066L2.75 8C2.33579 8 2 7.66421 2 7.25C2 6.8703 2.28215 6.55685 2.64823 6.50685L2.75 6.5L12.0869 6.50034C12.4253 5.06682 13.7131 4 15.25 4Z"/></svg>
+                      <span>Choose an Action</span>
+                    </div>
+                    <div class="dc-action-list" role="radiogroup" aria-label="Choose an installer action">
+                      <button type="button" class="dc-action-option is-selected" role="radio" aria-checked="true" data-action="install">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>Install Darkcord</span>
+                      </button>
+                      <button type="button" class="dc-action-option" role="radio" aria-checked="false" data-action="repair">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Repair Darkcord</span>
+                      </button>
+                      <button type="button" class="dc-action-option" role="radio" aria-checked="false" data-action="uninstall">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 4v7m4-7v7"/></svg><span>Uninstall Darkcord</span>
+                      </button>
+                      <button type="button" class="dc-action-option" role="radio" aria-checked="false" data-action="uninject_thirdparty">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.36 6.64a9 9 0 1 1-12.73 0M12 2v10"/></svg><span>Uninstall Vencord/Equicord</span>
+                      </button>
+                      <button type="button" class="dc-action-option" role="radio" aria-checked="false" data-action="sync_plugins">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg><span>Sync Plugins</span>
+                      </button>
+                    </div>
+                  </section>
 
-                <section class="installer-panel" data-installer-panel="3" hidden>
-                  <div class="installer-page-heading compact">
-                    <div class="installer-page-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 21h8M12 19v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-                    <div class="installer-heading-copy"><h2>Select a Discord Client</h2><p>Choose the installation target for this preview.</p></div>
-                  </div>
-                  <div class="installer-client-list" role="group" aria-label="Select Discord client">
-                    <button type="button" class="installer-client-option is-selected" data-installer-client="Discord" aria-pressed="true"><span class="installer-client-logo stable">D</span><span class="installer-client-copy"><b>Discord</b><small>Stable · Example install detected</small></span><span class="installer-client-version">STABLE</span><span class="installer-client-radio"></span></button>
-                    <button type="button" class="installer-client-option" data-installer-client="Discord PTB" aria-pressed="false"><span class="installer-client-logo ptb">D</span><span class="installer-client-copy"><b>Discord PTB</b><small>Public Test Build · Example target</small></span><span class="installer-client-version">PTB</span><span class="installer-client-radio"></span></button>
-                    <button type="button" class="installer-client-option" data-installer-client="Discord Canary" aria-pressed="false"><span class="installer-client-logo canary">D</span><span class="installer-client-copy"><b>Discord Canary</b><small>Canary · Example target</small></span><span class="installer-client-version">CANARY</span><span class="installer-client-radio"></span></button>
-                    <button type="button" class="installer-client-option" data-installer-client="Discord Development" aria-pressed="false"><span class="installer-client-logo dev">D</span><span class="installer-client-copy"><b>Discord Development</b><small>Development · Example target</small></span><span class="installer-client-version">DEV</span><span class="installer-client-radio"></span></button>
-                  </div>
-                  <div class="installer-client-path"><span class="installer-path-label">EXAMPLE INSTALL LOCATION</span><code id="installer-client-path">C:\Users\Darko\AppData\Local\Discord</code><span class="installer-path-note">Illustrative only · no files are scanned</span></div>
-                </section>
+                  <section class="dc-page" data-page="3" hidden>
+                    <div class="dc-page-header">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.75 3C19.5449 3 21 4.45507 21 6.25V12.0218C20.5368 11.7253 20.0335 11.4858 19.5 11.3135V8.5H4.5v9.25c0 .9665.7835 1.75 1.75 1.75h5.0635c.1717.5338.4112 1.0226.707 1.5H6.25C4.45507 21 3 19.5449 3 17.75V6.25C3 4.45507 4.45507 3 6.25 3h11.5ZM17.75 4.5H6.25C5.2835 4.5 4.5 5.2835 4.5 6.25V7h15v-.75c0-.9665-.7835-1.75-1.75-1.75Z"/><path d="M23 17.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0Zm-2.1464-2.3536a.5.5 0 0 0-.7071 0L16.5 18.7929l-1.6464-1.6465a.5.5 0 0 0-.7071.7072l2 2a.5.5 0 0 0 .7071 0l4-4a.5.5 0 0 0 0-.7072Z"/></svg>
+                      <span>Choose Discord Versions</span>
+                    </div>
+                    <div class="dc-client-list" role="group" aria-label="Select Discord versions">
+                      <div class="dc-client-card is-unavailable" data-client-card="stable">
+                        <button type="button" class="dc-client-main" data-client-toggle="stable" aria-pressed="false" disabled>
+                          <span class="dc-client-icon"><img src="assets/images/stable.png" alt=""></span>
+                          <span class="dc-client-copy"><b>Discord</b><small data-path-description="stable">Not Found</small></span>
+                        </button>
+                        <button type="button" class="dc-browse-button" data-browse="stable">Browse</button>
+                      </div>
+                      <div class="dc-client-card is-unavailable" data-client-card="ptb">
+                        <button type="button" class="dc-client-main" data-client-toggle="ptb" aria-pressed="false" disabled>
+                          <span class="dc-client-icon"><img src="assets/images/ptb.png" alt=""></span>
+                          <span class="dc-client-copy"><b>Discord PTB</b><small data-path-description="ptb">Not Found</small></span>
+                        </button>
+                        <button type="button" class="dc-browse-button" data-browse="ptb">Browse</button>
+                      </div>
+                      <div class="dc-client-card is-unavailable" data-client-card="canary">
+                        <button type="button" class="dc-client-main" data-client-toggle="canary" aria-pressed="false" disabled>
+                          <span class="dc-client-icon"><img src="assets/images/canary.png" alt=""></span>
+                          <span class="dc-client-copy"><b>Discord Canary</b><small data-path-description="canary">Not Found</small></span>
+                        </button>
+                        <button type="button" class="dc-browse-button" data-browse="canary">Browse</button>
+                      </div>
+                    </div>
+                    <p class="dc-client-footnote">Select one or more versions. Use Browse to locate a Discord resources folder in the simulated folder picker.</p>
+                  </section>
 
-                <section class="installer-panel" data-installer-panel="4" hidden>
-                  <div class="installer-page-heading compact">
-                    <div class="installer-page-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                    <div class="installer-heading-copy"><h2>Ready to Continue</h2><p>Review your selections before running the visual demonstration.</p></div>
-                  </div>
-                  <div class="installer-summary-card">
-                    <div class="installer-summary-row"><span>ACTION</span><b id="installer-summary-action">Install Darkcord</b></div>
-                    <div class="installer-summary-row"><span>CLIENT</span><b id="installer-summary-client">Discord</b></div>
-                    <div class="installer-summary-row"><span>PROFILE</span><b>Darko · DARKCORD</b></div>
-                  </div>
-                  <div class="installer-demo-note"><span class="installer-demo-note-icon">i</span><div><b>Interactive preview only</b><p>This is a browser-based visual clone. Running the demo animates the installer UI but does not install, remove, repair, or change anything on your device.</p></div></div>
-                  <div class="installer-demo-progress" id="installer-demo-progress" hidden><div class="installer-demo-progress-head"><span id="installer-demo-progress-label">Preparing preview…</span><b id="installer-demo-progress-value">0%</b></div><div class="installer-demo-progress-track"><span id="installer-demo-progress-fill"></span></div><div class="installer-demo-log" id="installer-demo-log" aria-live="polite">Waiting to start…</div></div>
-                </section>
-
-                <div class="installer-preview-footer">
-                  <span class="installer-footer-note" id="installer-footer-note"><i></i><span>PREVIEW · NO SYSTEM CHANGES</span></span>
-                  <div class="installer-footer-actions">
-                    <button class="installer-back" type="button" id="installer-back">Back</button>
-                    <button class="installer-next" type="button" id="installer-next">Next <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4"/></svg></button>
-                  </div>
+                  <section class="dc-page" data-page="4" hidden>
+                    <div class="dc-page-header" id="dc-progress-heading">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" id="dc-progress-icon"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
+                      <span id="dc-progress-title">Install</span>
+                    </div>
+                    <article class="dc-log-display" id="dc-log-display" tabindex="0" aria-live="polite" aria-label="Installer activity log">
+                      <div class="dc-log-lines" id="dc-log-lines">Preparing preview…</div>
+                      <div class="dc-log-copy-wrap"><button class="dc-log-copy" id="dc-copy-log" type="button">Copy</button></div>
+                    </article>
+                    <div class="dc-progress-track" id="dc-progress-track" role="progressbar" aria-label="Simulated installer progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="dc-progress-fill"></div></div>
+                  </section>
                 </div>
+
+                <footer class="dc-footer">
+                  <div class="dc-footer-actions">
+                    <button type="button" class="dc-button dc-button-secondary" id="dc-back">Back</button>
+                    <button type="button" class="dc-button dc-button-primary" id="dc-next">Next</button>
+                  </div>
+                </footer>
               </div>
             </div>
-          </div>
-          <div class="installer-window-message" id="installer-window-message" hidden>
-            <div class="installer-window-message-card"><img src="assets/darkcord-icon.png" alt=""><b>DARKCORD Installer</b><span id="installer-window-message-text">Preview minimized.</span><button type="button" id="installer-restore">Restore Preview</button></div>
-          </div>
-          <div class="installer-closed-message" id="installer-closed-message" hidden>
-            <div class="installer-closed-card"><img src="assets/darkcord-icon.png" alt=""><b>Installer preview closed</b><span>The interactive demonstration is still available.</span><button type="button" id="installer-reopen">Reopen Preview</button></div>
+
+            <div class="dc-window-overlay" id="dc-minimized-overlay" hidden>
+              <div class="dc-window-overlay-card">
+                <img src="assets/darkcord-icon.png" alt="">
+                <b>Installer minimized</b><span>The preview is still open.</span>
+                <button type="button" id="dc-restore">Restore Preview</button>
+              </div>
+            </div>
+            <div class="dc-window-overlay" id="dc-closed-overlay" hidden>
+              <div class="dc-window-overlay-card">
+                <img src="assets/darkcord-icon.png" alt="">
+                <b>Installer preview closed</b><span>Your progress is saved in this page preview.</span>
+                <button type="button" id="dc-reopen">Reopen Preview</button>
+              </div>
+            </div>
+            <div class="dc-browse-overlay" id="dc-browse-overlay" hidden>
+              <section class="dc-folder-dialog" role="dialog" aria-modal="true" aria-labelledby="dc-browse-title">
+                <header class="dc-folder-titlebar">
+                  <span class="dc-folder-title-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.75A1.75 1.75 0 0 1 4.75 5h5.1l1.8 1.8h7.6A1.75 1.75 0 0 1 21 8.55v9.7A1.75 1.75 0 0 1 19.25 20H4.75A1.75 1.75 0 0 1 3 18.25z"/><path d="M3.5 9h17"/></svg></span>
+                  <span id="dc-browse-title">Browse for folder</span>
+                  <button type="button" id="dc-browse-close" aria-label="Close folder picker">×</button>
+                </header>
+                <div class="dc-folder-toolbar">
+                  <button type="button" id="dc-folder-back" aria-label="Back" title="Back">‹</button>
+                  <button type="button" id="dc-folder-up" aria-label="Up one level" title="Up one level">↑</button>
+                  <div class="dc-folder-address" id="dc-folder-address" aria-label="Current folder path"></div>
+                </div>
+                <div class="dc-folder-browser">
+                  <aside class="dc-folder-places" aria-label="Quick access">
+                    <div class="dc-folder-places-heading">QUICK ACCESS</div>
+                    <button type="button" data-folder-place="desktop"><span>▣</span> Desktop</button>
+                    <button type="button" data-folder-place="downloads"><span>↓</span> Downloads</button>
+                    <button type="button" data-folder-place="documents"><span>▤</span> Documents</button>
+                    <button type="button" data-folder-place="this-pc"><span>▣</span> This PC</button>
+                    <div class="dc-folder-place-rule"></div>
+                    <div class="dc-folder-places-heading">DRIVES</div>
+                    <button type="button" data-folder-place="drive"><span>▰</span> Local Disk (C:)</button>
+                  </aside>
+                  <div class="dc-folder-list-wrap">
+                    <div class="dc-folder-list-heading"><span>Name</span><span>Type</span></div>
+                    <div class="dc-folder-list" id="dc-folder-list"></div>
+                  </div>
+                </div>
+                <footer class="dc-folder-footer">
+                  <div class="dc-folder-selection"><span>Folder:</span><b id="dc-folder-selected">Select a Discord resources folder</b><small>This is a simulated folder picker. Your computer is not accessed.</small></div>
+                  <div class="dc-folder-actions">
+                    <button type="button" class="dc-folder-button dc-folder-cancel" id="dc-browse-cancel">Cancel</button>
+                    <button type="button" class="dc-folder-button dc-folder-select" id="dc-browse-select" disabled>Select Folder</button>
+                  </div>
+                </footer>
+              </section>
+            </div>
           </div>
         </div>
-        <p class="installer-preview-caption"><span class="caption-pulse"></span> Interactive installer concept · All actions are simulated in your browser</p>
+        <div class="installer-preview-caption"><span class="caption-pulse"></span> Interactive installer preview · Browser-only simulation <button type="button" id="dc-expand-preview">Expand preview ↗</button></div>
+        <div class="dc-expanded-backdrop" id="dc-expanded-backdrop" hidden></div>
       </section>
 
       <div class="section-rule"><span></span><b>THE BUILDS</b><span></span></div>
@@ -358,5 +428,6 @@ To the maximum extent permitted by law, Darko Development, the authors, and cont
     </footer>
   </div>
   <script src="script.js"></script>
+  <script src="installer-preview.js" defer></script>
 </body>
 </html>

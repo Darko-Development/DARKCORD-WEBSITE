@@ -417,3 +417,271 @@
   .installer-owner-copy span { display:none; }
   .installer-github-link { width:19px; height:19px; flex-basis:19px; }
 }
+
+
+/* -------------------------------------------------------------------------
+   Native DARKCORD installer recreation (842 × 542 reference proportions)
+   ------------------------------------------------------------------------- */
+.installer-preview {
+  height:auto !important;
+  width:100%;
+  aspect-ratio:842 / 542;
+  min-height:0;
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:16px;
+  background:#07060d;
+  box-shadow:0 24px 70px rgba(0,0,0,.42),0 0 42px rgba(116,47,180,.12),inset 0 1px rgba(255,255,255,.16);
+  isolation:isolate;
+  z-index:1;
+}
+.dc-installer-stage {
+  --dc-scale:.6;
+  position:absolute;
+  top:0;left:0;
+  width:842px;height:542px;
+  transform:scale(var(--dc-scale));
+  transform-origin:top left;
+  overflow:hidden;
+  color:#ece8f8;
+  font-family:Inter,"Segoe UI",system-ui,sans-serif;
+  background:#07060d;
+  word-break:normal;
+}
+.dc-wallpaper {
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:url("assets/installer-space-bg.gif");
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  opacity:1;
+}
+.dc-ambient-glow {
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 22% 80%,rgba(139,92,246,.13),transparent 46%),radial-gradient(circle at 80% 18%,rgba(192,132,252,.09),transparent 45%);
+}
+.dc-star-canvas {position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.dc-titlebar {position:relative;z-index:5;height:34px;padding:0 12px;display:flex;align-items:center;background:transparent}
+.dc-window-controls {display:flex;align-items:center;gap:6px;margin-left:auto}
+.dc-window-button {width:30px;height:24px;padding:0;display:grid;place-items:center;border-radius:7px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);color:#eae5f5;cursor:pointer;transition:background .14s,border-color .14s,color .14s}
+.dc-window-button svg {width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.dc-window-button:hover {background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.24);color:#fff}
+#dc-close:hover {background:rgba(244,63,94,.85);border-color:rgba(244,63,94,.9)}
+.dc-shell {position:relative;z-index:2;isolation:isolate;display:flex;gap:14px;height:calc(100% - 34px);padding:4px 16px 16px;min-height:0}
+.dc-sidebar {width:212px;flex:0 0 212px;min-height:0;display:flex;flex-direction:column;padding:22px 16px 16px;border-radius:16px;background:rgba(6,4,14,.24);border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 20px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.18)}
+.dc-brand {padding:0 6px 18px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:18px}
+.dc-brand-name {font-size:23px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.05;color:#fff;background:linear-gradient(90deg,#fff 0%,#fff 62%,#e9d5ff 78%,#7e22ce 94%,#4c1d95 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.72))}
+.dc-step-rail {display:flex;flex-direction:column;gap:8px;flex:1}
+.dc-step {display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:10px;border:1px solid transparent;transition:all 160ms ease;opacity:.62}
+.dc-step.is-complete {opacity:.9}
+.dc-step.is-active {opacity:1;background:rgba(139,92,246,.28);border-color:rgba(216,180,254,.45);box-shadow:0 4px 16px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18)}
+.dc-step-num {width:24px;height:24px;flex:0 0 24px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#f3effc;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.dc-step.is-active .dc-step-num {color:#fff;background:linear-gradient(135deg,#7c3aed,#a855f7);border-color:rgba(233,213,255,.55)}
+.dc-step.is-complete .dc-step-num {color:#fff;background:rgba(139,92,246,.5);border-color:rgba(216,180,254,.45)}
+.dc-step-title {font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#fff 0%,#fff 55%,#e9d5ff 74%,#7e22ce 93%,#4c1d95 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 6px rgba(0,0,0,.85))}
+.dc-sidebar-bottom {padding-top:12px;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dc-owner-card {min-width:0;flex:1;display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none;border-radius:7px;padding:2px;transition:background .15s}
+.dc-owner-card:hover {background:rgba(139,92,246,.14)}
+.dc-owner-avatar {width:32px;height:32px;flex:0 0 32px;object-fit:cover;border-radius:999px;border:1.5px solid rgba(216,180,254,.58);box-shadow:0 2px 10px rgba(0,0,0,.45);background:#160b26}
+.dc-owner-copy {display:flex;flex-direction:column;min-width:0;gap:2px}
+.dc-owner-copy b {font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.dc-owner-copy small {font-size:10.5px;color:#b0a8cb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.dc-github-link {width:30px;height:30px;flex:0 0 30px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.14);border-radius:9px;background:rgba(255,255,255,.08);color:#e4e0f2;transition:150ms ease}
+.dc-github-link:hover {background:rgba(139,92,246,.28);border-color:rgba(196,181,253,.5);color:#fff}
+.dc-github-link svg {width:15px;height:15px;fill:currentColor}
+.dc-content-pane {flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;padding:24px 26px 16px;border-radius:16px;background:rgba(6,4,14,.14);border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 20px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.18)}
+.dc-sections {flex:1 1 auto;overflow:hidden;position:relative;min-height:0}
+.dc-page {position:absolute;inset:0;width:100%;height:100%;display:none;flex-direction:column;min-height:0}
+.dc-page.is-active {display:flex;animation:dcPageIn .18s ease both}
+.dc-page[hidden] {display:none!important}
+.dc-page-header {display:flex;align-items:center;gap:8px;min-height:26px;margin-bottom:10px;color:#ece8f8;font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc-page-header svg {width:20px;height:20px;flex:0 0 20px;fill:#8b5cf6;stroke:#8b5cf6;stroke-width:1.3}
+.dc-license-display {position:relative;display:flex;flex:1;min-height:0;margin-bottom:12px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.dc-license-scroll {height:100%;width:100%;overflow:auto;padding:6px 4px;color:#f3effc;white-space:pre-wrap;user-select:text;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+.dc-license-scroll pre {margin:0;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.6 "Cascadia Code","JetBrains Mono",Consolas,monospace;text-shadow:0 1px 6px rgba(0,0,0,.85),0 0 12px rgba(0,0,0,.55);user-select:text}
+.dc-license-scroll::-webkit-scrollbar,.dc-log-display::-webkit-scrollbar {width:5px}
+.dc-license-scroll::-webkit-scrollbar-thumb,.dc-log-display::-webkit-scrollbar-thumb {background:rgba(255,255,255,.22);border-radius:999px}
+.dc-copy-wrap {position:absolute;bottom:8px;right:8px}
+.dc-copy-button {opacity:0;padding:7px 12px;border:1px solid rgba(255,255,255,.16);border-radius:7px;background:rgba(20,14,31,.82);color:#eee8f8;font-size:11px;cursor:pointer;transition:opacity .15s,background .15s}
+.dc-license-display:hover .dc-copy-button,.dc-copy-button:focus-visible {opacity:1}
+.dc-license-check {display:flex;align-items:center;gap:8px;cursor:pointer;flex:0 0 auto;color:#ece8f8;font-size:13px;line-height:normal}
+.dc-license-check input {position:absolute;opacity:0;pointer-events:none}
+.dc-checkmark {width:20px;height:20px;flex:0 0 20px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:2px;background:rgba(255,255,255,.03);transition:background .15s,border-color .15s}
+.dc-checkmark svg {width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.75);transition:.15s}
+.dc-license-check input:checked + .dc-checkmark {background:#8b5cf6;border-color:#8b5cf6}
+.dc-license-check input:checked + .dc-checkmark svg {opacity:1;transform:scale(1)}
+.dc-license-check input:focus-visible + .dc-checkmark {box-shadow:0 0 0 3px rgba(139,92,246,.36)}
+.dc-action-list {position:relative;display:flex;flex-direction:column;gap:8px;outline:none}
+.dc-action-option {display:flex;align-items:center;min-height:44px;padding:12px 16px;border-radius:11px;background:rgba(12,9,24,.42);border:1px solid rgba(255,255,255,.14);color:#ece8f8;text-shadow:0 1px 4px rgba(0,0,0,.5);font-size:13.5px;font-weight:500;text-align:left;cursor:pointer;transition:background-color 140ms ease,border-color 140ms ease,color 140ms ease}
+.dc-action-option:hover {color:#fff;background:rgba(255,255,255,.12);border-color:rgba(196,181,253,.42)}
+.dc-action-option.is-selected {color:#fff;border-color:rgba(196,181,253,.72);background:rgba(124,58,237,.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.dc-action-option:focus-visible {outline:2px solid rgba(216,180,254,.8);outline-offset:2px}
+.dc-action-option svg {width:18px;height:18px;flex:0 0 18px;margin-right:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dc-client-list {display:flex;flex-direction:column;gap:12px;min-height:0}
+.dc-client-card {display:flex;align-items:center;gap:10px;min-height:62px;padding:9px 12px;border-radius:7px;background:rgba(255,255,255,.06);box-shadow:0 4px 8px rgba(0,0,0,.1);border:1px solid rgba(255,255,255,.08);transition:background .12s,border-color .12s}
+.dc-client-card:hover {background:rgba(255,255,255,.1);border-color:rgba(196,181,253,.22)}
+.dc-client-card.is-selected {background:rgba(139,92,246,.28);border-color:rgba(216,180,254,.42)}
+.dc-client-choice {display:flex;align-items:center;gap:12px;min-width:0;flex:1;cursor:pointer}
+.dc-client-choice input {appearance:none;width:20px;height:20px;flex:0 0 20px;margin:0;border:1px solid rgba(255,255,255,.22);border-radius:3px;background:rgba(255,255,255,.04);position:relative;cursor:pointer}
+.dc-client-choice input:checked {background:#8b5cf6;border-color:#8b5cf6}
+.dc-client-choice input:checked:after {content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.dc-client-choice input:focus-visible {outline:2px solid rgba(216,180,254,.8);outline-offset:2px}
+.dc-client-icon {width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;overflow:hidden}
+.dc-client-icon img {width:32px;height:32px;object-fit:contain}
+.dc-client-copy {display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.dc-client-copy b {font-size:13px;font-weight:600;color:#ece8f8}
+.dc-client-copy small {font-size:11px;color:#b0a8cb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc-browse-button {padding:7px 13px;border:1px solid rgba(255,255,255,.14);border-radius:5px;background:rgba(255,255,255,.07);color:#ece8f8;font-size:12px;font-weight:600;cursor:pointer;transition:.15s}
+.dc-browse-button:hover {background:rgba(139,92,246,.25);border-color:rgba(196,181,253,.45);color:#fff}
+.dc-client-footnote {margin:10px 0 0;color:rgba(208,193,229,.63);font-size:10px;line-height:1.5}
+.dc-log-display {position:relative;flex:1;min-height:0;overflow:auto;margin-bottom:12px;padding:6px 4px;color:#f3effc;font:12.5px/1.6 "Cascadia Code","JetBrains Mono",Consolas,monospace;white-space:pre-wrap;text-shadow:0 1px 6px rgba(0,0,0,.85),0 0 12px rgba(0,0,0,.55);user-select:text}
+.dc-log-lines {min-height:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+.dc-log-line {margin:0 0 3px}
+.dc-log-copy {position:sticky;bottom:8px;float:right;padding:7px 12px;border:0;border-radius:5px;background:rgba(255,255,255,.16);color:#fff;font-size:11px;cursor:pointer;opacity:0;transition:opacity .15s}
+.dc-log-display:hover .dc-log-copy,.dc-log-copy:focus-visible {opacity:1}
+.dc-progress-status {display:flex;justify-content:space-between;gap:12px;margin:0 0 7px;color:#b0a8cb;font-size:11px}
+.dc-progress-status b {color:#ece8f8;font:700 11px var(--mono)}
+.dc-progress-track {width:100%;height:8px;flex:0 0 8px;overflow:hidden;border-radius:999px;background:rgba(15,13,27,.85);border:1px solid rgba(167,139,250,.18);box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+.dc-progress-track>div {height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#7c3aed,#a855f7,#c084fc,#7c3aed);background-size:200% 100%;box-shadow:0 0 14px rgba(168,85,247,.65);transition:width 500ms cubic-bezier(.22,1,.36,1)}
+.dc-footer {width:100%;display:flex;align-items:center;justify-content:flex-end;flex:0 0 auto;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.09)}
+.dc-footer-actions {display:flex;align-items:center;gap:6px}
+.dc-button {min-width:78px;height:38px;padding:0 16px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,transform .15s,opacity .15s}
+.dc-button:active:not(:disabled) {transform:translateY(1px)}
+.dc-button:disabled {opacity:.38;cursor:default}
+.dc-button-secondary {color:#ece8f8;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px)}
+.dc-button-secondary:hover:not(:disabled) {background:rgba(255,255,255,.13);border-color:rgba(196,181,253,.42);color:#fff}
+.dc-button-primary {color:#fff;border:1px solid rgba(216,180,254,.34);background:linear-gradient(135deg,rgba(124,58,237,.92),rgba(168,85,247,.92));box-shadow:0 6px 20px rgba(139,92,246,.4),inset 0 1px 0 rgba(255,255,255,.25)}
+.dc-button-primary:hover:not(:disabled) {transform:translateY(-1px);box-shadow:0 8px 26px rgba(139,92,246,.58),inset 0 1px 0 rgba(255,255,255,.32);filter:brightness(1.06)}
+.dc-window-overlay,.dc-browse-overlay {position:absolute;inset:34px 0 0;z-index:30;display:grid;place-items:center;background:rgba(5,3,12,.8);backdrop-filter:blur(12px)}
+.dc-window-overlay[hidden],.dc-browse-overlay[hidden] {display:none!important}
+.dc-window-overlay-card {width:300px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:9px;border:1px solid rgba(213,184,255,.28);border-radius:13px;background:rgba(18,10,31,.92);box-shadow:0 18px 50px rgba(0,0,0,.45);text-align:center}
+.dc-window-overlay-card img {width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(174,100,255,.28))}
+.dc-window-overlay-card b {font-size:14px;color:#fff}
+.dc-window-overlay-card span {font-size:11px;color:#b4a6c6}
+.dc-window-overlay-card button {margin-top:5px;padding:9px 15px;border:1px solid rgba(224,195,255,.35);border-radius:7px;color:white;background:linear-gradient(135deg,#753bd1,#933fe1);font-size:12px;cursor:pointer}
+.dc-browse-overlay {inset:0;z-index:40;background:rgba(5,3,12,.78)}
+.dc-browse-dialog {width:480px;max-width:calc(100% - 46px);padding:22px;border:1px solid rgba(213,184,255,.3);border-radius:12px;background:rgba(18,10,31,.97);box-shadow:0 20px 70px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:10px}
+.dc-browse-title {font-size:15px;font-weight:700;color:#fff}
+.dc-browse-dialog p {margin:0;color:#b4a6c6;font-size:11px}
+.dc-browse-dialog label {margin-top:8px;color:#a98bcf;font:10px var(--mono);letter-spacing:.13em}
+.dc-browse-dialog input {width:100%;padding:11px 12px;border:1px solid rgba(255,255,255,.16);border-radius:6px;background:rgba(4,3,10,.55);color:#f5edff;font:11px var(--mono);outline:none}
+.dc-browse-dialog input:focus {border-color:rgba(196,181,253,.65);box-shadow:0 0 0 3px rgba(139,92,246,.16)}
+.dc-browse-note {color:#988ba8;font-size:10px;line-height:1.55}
+.dc-browse-actions {display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.dc-browse-actions .dc-button {height:34px;min-width:92px;font-size:11px}
+.dc-expanded-backdrop {position:fixed;inset:0;z-index:9998;background:rgba(3,2,8,.88);backdrop-filter:blur(9px)}
+.dc-expanded-backdrop[hidden] {display:none!important}
+.installer-preview.is-expanded {position:fixed!important;left:50%;top:50%;transform:translate(-50%,-50%);width:min(842px,calc(100vw - 40px));height:auto!important;aspect-ratio:842 / 542;z-index:9999;border-radius:13px}
+body.dc-preview-expanded {overflow:hidden}
+.installer-preview-caption {display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 0;color:rgba(184,170,205,.68);font:8px var(--mono);letter-spacing:.06em;text-align:center;flex-wrap:wrap}
+.installer-preview-caption button {padding:4px 8px;border:1px solid rgba(216,180,254,.22);border-radius:6px;background:rgba(139,92,246,.1);color:#d9c7f2;font:inherit;cursor:pointer;transition:.15s}
+.installer-preview-caption button:hover {background:rgba(139,92,246,.2);border-color:rgba(216,180,254,.45);color:#fff}
+@keyframes dcPageIn {from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px) {
+  .installer-preview-caption {font-size:7px}
+  .dc-client-card {min-height:54px;padding:7px}
+  .dc-client-copy b {font-size:12px}
+  .dc-client-copy small {font-size:10px}
+  .dc-client-icon {width:30px;height:30px;flex-basis:30px}
+  .dc-client-icon img {width:28px;height:28px}
+  .dc-browse-button {padding:6px 9px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .dc-page.is-active {animation:none}
+  .dc-progress-track>div {transition:none}
+}
+
+
+/* Source-faithful client rows: the row is unavailable until Browse finds a path. */
+.dc-client-list { gap:12px; }
+.dc-client-card { gap:10px; padding:0 10px 0 0; min-height:62px; }
+.dc-client-card.is-unavailable { background:rgba(255,255,255,.045); border-color:rgba(255,255,255,.055); }
+.dc-client-main { appearance:none; border:0; background:transparent; color:inherit; display:flex; align-items:center; gap:12px; min-width:0; flex:1; min-height:60px; padding:9px 12px; text-align:left; cursor:pointer; border-radius:6px; }
+.dc-client-main:disabled { cursor:not-allowed; }
+.dc-client-main:disabled .dc-client-icon,.dc-client-main:disabled .dc-client-copy { opacity:.48; }
+.dc-client-main:not(:disabled):hover .dc-client-copy b { color:#fff; }
+.dc-client-main:focus-visible { outline:2px solid rgba(216,180,254,.8); outline-offset:-2px; }
+.dc-client-icon { width:32px; height:32px; flex:0 0 32px; }
+.dc-client-icon img { width:32px; height:32px; object-fit:contain; }
+.dc-client-copy { display:flex; flex-direction:column; gap:3px; min-width:0; flex:1; overflow:hidden; }
+.dc-client-copy b { margin:0; color:#ece8f8; font-size:13px; font-weight:600; }
+.dc-client-copy small { color:#b0a8cb; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dc-client-check { width:20px; height:20px; flex:0 0 20px; border:1px solid rgba(255,255,255,.25); border-radius:3px; display:grid; place-items:center; background:rgba(255,255,255,.025); }
+.dc-client-check svg { width:13px; height:13px; fill:none; stroke:#fff; stroke-width:2.3; stroke-linecap:round; stroke-linejoin:round; opacity:0; }
+.dc-client-card.is-selected .dc-client-check { background:#8b5cf6; border-color:#b99af9; }
+.dc-client-card.is-selected .dc-client-check svg { opacity:1; }
+.dc-client-card.is-selected .dc-client-copy b,.dc-client-card.is-selected .dc-client-copy small { color:#fff; }
+.dc-browse-button { flex:0 0 auto; }
+.dc-client-footnote { margin-top:12px; font-size:11px; }
+
+/* A faithful, interactive stand-in for the native Windows directory picker. */
+.dc-browse-overlay { inset:0; padding:14px; z-index:40; background:rgba(2,2,7,.78); backdrop-filter:blur(8px); }
+.dc-folder-dialog { width:610px; max-width:100%; max-height:calc(100% - 16px); display:flex; flex-direction:column; overflow:hidden; border-radius:9px; border:1px solid rgba(255,255,255,.19); background:#17151c; color:#eceaf2; box-shadow:0 24px 70px rgba(0,0,0,.62); font-family:"Segoe UI",Inter,system-ui,sans-serif; }
+.dc-folder-titlebar { min-height:42px; display:flex; align-items:center; gap:9px; padding:0 12px; border-bottom:1px solid rgba(255,255,255,.09); background:#1d1b23; font-size:12px; font-weight:600; }
+.dc-folder-title-icon { width:19px; height:19px; display:grid; place-items:center; color:#c3a0ff; }
+.dc-folder-title-icon svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; }
+#dc-browse-title { flex:1; }
+#dc-browse-close { width:30px; height:28px; border:0; border-radius:5px; background:transparent; color:#cfcbd7; font-size:19px; cursor:pointer; }
+#dc-browse-close:hover { background:#c42b45; color:white; }
+.dc-folder-toolbar { min-height:44px; display:flex; align-items:center; gap:6px; padding:6px 10px; border-bottom:1px solid rgba(255,255,255,.08); }
+.dc-folder-toolbar>button { width:28px; height:27px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.12); border-radius:5px; background:rgba(255,255,255,.045); color:#d8d3e0; font-size:18px; cursor:pointer; }
+.dc-folder-toolbar>button:disabled { opacity:.3; cursor:default; }
+.dc-folder-address { min-width:0; flex:1; height:28px; display:flex; align-items:center; gap:2px; overflow:hidden; padding:0 7px; border:1px solid rgba(255,255,255,.12); border-radius:5px; background:rgba(0,0,0,.2); white-space:nowrap; }
+.dc-folder-address button { border:0; background:transparent; color:#d8d3e0; font-size:10.5px; cursor:pointer; padding:3px 4px; border-radius:3px; }
+.dc-folder-address button:hover { background:rgba(139,92,246,.25); color:#fff; }
+.dc-folder-address i { color:#77717f; font-style:normal; font-size:10px; }
+.dc-folder-browser { min-height:175px; flex:1; display:flex; overflow:hidden; }
+.dc-folder-places { width:145px; flex:0 0 145px; padding:13px 8px; border-right:1px solid rgba(255,255,255,.08); background:rgba(0,0,0,.12); }
+.dc-folder-places-heading { margin:0 7px 7px; color:#978da7; font-size:8.5px; font-weight:700; letter-spacing:.12em; }
+.dc-folder-places button { width:100%; display:flex; align-items:center; gap:8px; padding:8px 7px; border:0; border-radius:5px; background:transparent; color:#dad6e1; text-align:left; font-size:10.5px; cursor:pointer; }
+.dc-folder-places button span { width:15px; color:#b99af9; text-align:center; }
+.dc-folder-places button:hover,.dc-folder-places button.is-active { background:rgba(139,92,246,.2); color:#fff; }
+.dc-folder-place-rule { height:1px; margin:10px 5px; background:rgba(255,255,255,.09); }
+.dc-folder-list-wrap { min-width:0; flex:1; display:flex; flex-direction:column; padding:0 9px 9px; }
+.dc-folder-list-heading { height:32px; flex:0 0 32px; display:grid; grid-template-columns:1fr 100px; align-items:center; padding:0 10px; border-bottom:1px solid rgba(255,255,255,.08); color:#9992a5; font-size:9.5px; }
+.dc-folder-list { flex:1; overflow:auto; padding-top:6px; }
+.dc-folder-entry { width:100%; display:grid; grid-template-columns:1fr 100px; align-items:center; min-height:34px; padding:4px 10px; border:1px solid transparent; border-radius:4px; background:transparent; color:#e5e1ec; text-align:left; cursor:pointer; }
+.dc-folder-entry:hover,.dc-folder-entry.is-selected { border-color:rgba(167,139,250,.3); background:rgba(139,92,246,.19); }
+.dc-folder-entry-name { min-width:0; display:flex; align-items:center; gap:9px; font-size:10.5px; }
+.dc-folder-entry-name svg { width:17px; height:17px; flex:0 0 17px; fill:#d9b76d; }
+.dc-folder-entry-type { color:#aaa3b4; font-size:9.5px; }
+.dc-folder-empty { padding:22px 10px; color:#958ca0; text-align:center; font-size:10.5px; }
+.dc-folder-footer { min-height:67px; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:10px 13px; border-top:1px solid rgba(255,255,255,.09); background:#1b1921; }
+.dc-folder-selection { min-width:0; flex:1; display:flex; flex-direction:column; gap:3px; }
+.dc-folder-selection span { color:#a9a2b4; font-size:9px; }
+.dc-folder-selection b { overflow:hidden; color:#eeeaf4; font-size:10px; font-weight:600; white-space:nowrap; text-overflow:ellipsis; }
+.dc-folder-selection small { color:#92899e; font-size:8.5px; }
+.dc-folder-actions { display:flex; flex:0 0 auto; align-items:center; gap:7px; }
+.dc-folder-button { min-width:78px; height:29px; padding:0 10px; border-radius:5px; font-size:10px; cursor:pointer; }
+.dc-folder-cancel { border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.06); color:#e5dfed; }
+.dc-folder-cancel:hover { background:rgba(255,255,255,.11); }
+.dc-folder-select { border:1px solid rgba(216,180,254,.37); background:linear-gradient(135deg,#7139c8,#8b4bdd); color:white; }
+.dc-folder-select:disabled { opacity:.35; cursor:default; }
+.dc-folder-select:not(:disabled):hover { filter:brightness(1.13); }
+
+/* The real installer uses one quiet progress bar below its scrolling log. */
+.dc-log-display { display:flex; flex-direction:column; padding:6px 4px 2px; margin-bottom:12px; overflow:auto; }
+.dc-log-lines { min-height:0; flex:1; white-space:pre-wrap; }
+.dc-log-copy-wrap { display:flex; justify-content:flex-end; flex:0 0 auto; }
+.dc-log-copy { position:static; float:none; margin:0 0 3px; }
+.dc-progress-track { width:100%; height:8px; flex:0 0 8px; border-radius:999px; background:rgba(15,13,27,.85); border:1px solid rgba(167,139,250,.18); box-shadow:inset 0 1px 3px rgba(0,0,0,.5); }
+.dc-progress-track>div { height:100%; width:0; border-radius:inherit; background:linear-gradient(90deg,#7c3aed,#a855f7,#c084fc,#7c3aed); background-size:200% 100%; animation:dcProgressShimmer 2.8s linear infinite; box-shadow:0 0 14px rgba(168,85,247,.58); transition:width 500ms cubic-bezier(.22,1,.36,1); }
+@keyframes dcProgressShimmer { from{background-position:0% 50%} to{background-position:200% 50%} }
+
+/* Preserve the original installer ambience: subtle wallpaper float and live shooting stars. */
+.dc-wallpaper { animation:dcSlimeFloat 8s ease-in-out infinite; }
+.dc-ambient-glow { animation:dcGlowPulse 9s ease-in-out infinite; }
+@keyframes dcSlimeFloat { 0%,100%{opacity:.94} 50%{opacity:1} }
+@keyframes dcGlowPulse { 0%,100%{opacity:.14} 50%{opacity:.26} }
+@media(max-width:560px) {
+  .dc-folder-dialog { border-radius:7px; }
+  .dc-folder-places { width:110px; flex-basis:110px; padding:10px 5px; }
+  .dc-folder-places button { font-size:9px; padding:7px 4px; }
+  .dc-folder-list-heading,.dc-folder-entry { grid-template-columns:1fr 62px; }
+  .dc-folder-footer { align-items:flex-start; flex-direction:column; }
+  .dc-folder-actions { width:100%; justify-content:flex-end; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .dc-wallpaper,.dc-ambient-glow,.dc-progress-track>div { animation:none; }
+}
+/* The genuine multiselect uses a purple row state rather than a visible checkbox. */
+.dc-client-check { display:none !important; }

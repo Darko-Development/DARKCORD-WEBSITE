@@ -1,6 +1,6 @@
 # DARKCORD Website
 
-A no-build static website for the three DARKCORD project repositories. It is designed around the installer’s dark glass / purple glow theme and uses the installer’s original mascot icon and animated space background. The hero includes a responsive, interactive browser-only clone of the installer window shown in the supplied reference: titlebar/window controls, four clickable steps, action selection, Discord client selection, license review, summary, and simulated progress. All installer actions are visual only and do not access or change the visitor’s device or Discord installation.
+A no-build static website for the three DARKCORD project repositories. It is designed around the installer’s dark glass / purple glow theme and uses the installer’s original mascot icon and animated space background. The hero includes a responsive, interactive browser-only recreation of the installer window shown in the supplied reference: titlebar/window controls, the four-step route flow, action selection, Discord client selection, license review, simulated folder browsing, and simulated progress. All installer actions are visual only and do not access or change the visitor’s device or Discord installation.
 
 ## Included projects
 
@@ -30,13 +30,17 @@ The three tool repositories do not need to contain the website code. Publishing 
 - `styles.css` — visual design and responsive layout
 - `script.js` — live GitHub release/tag integration
 - `EULA.txt` — exact EULA text extracted from `installer-src/assets/license.txt` in the supplied DARKCORD source archive
-- `assets/` — the installer mascot icon, creator profile avatar, and repaired animated installer background
+- `assets/` — the installer mascot icon, the creator’s Discord avatar fallback, Discord client icons, and repaired animated installer background
 
 ## EULA scope note
 
 The EULA is included verbatim from the supplied installer archive. Its current text identifies the official repository as `Darko-Development/DARKCORD` and refers to the Software as “Darkcord”; it does not explicitly list the Phoenix and Mobile repositories. Review and update the legal wording before representing it as a separately scoped agreement for all three projects. The agreement is shown on the site as provided, not as legal advice.
 
 
-## Interactive installer preview
+## Installer preview
 
-The hero preview opens on the same Mode screen shown in the provided installer screenshot. Visitors can switch between License, Mode, Client, and Install; choose any listed action and Discord client; minimize or close/reopen the mock window; and run a short progress animation. The demo is intentionally non-functional with respect to the operating system: it never scans paths, invokes commands, modifies Discord, or installs/uninstalls software.
+The embedded installer follows the supplied Electron/Svelte navigation: License → Choose an Action → Choose Discord Versions → action progress. The left step rail is a progress indicator, not a clickable menu, matching the original installer. The action choices and the direct Sync Plugins route are preserved.
+
+The Client screen begins with all three Discord versions marked `Not Found`, because a static website cannot inspect the visitor’s machine. Its Browse control opens a simulated Windows-style folder picker; navigating to a Discord `resources` folder marks that client as available in the preview. No filesystem access occurs. Progress logs and completion states are simulated, and no Discord client, local file, or system setting is changed.
+
+The creator row links to the public GitHub profile `Darko-Development` (display name `Darko`). Its avatar uses the Discord user ID embedded in the original installer and attempts the same Discord profile lookup providers. The avatar from the supplied installer screenshot is bundled as a local fallback if those external providers are unavailable.
