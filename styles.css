@@ -65,18 +65,17 @@
   background-image: url("assets/installer-space-bg.gif");
   background-size: cover;
   background-position: center;
-  opacity: .96;
-  animation: installerWallFloat 8s ease-in-out infinite;
+  opacity: 1;
+  /* Keep the mascot's original lighting stable; no wallpaper brightness pulse. */
+  animation: none;
 }
 .installer-ambient {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background:
-    radial-gradient(circle at 22% 80%, rgba(139,92,246,.2), transparent 46%),
-    radial-gradient(circle at 80% 18%, rgba(192,132,252,.16), transparent 45%),
-    linear-gradient(180deg, rgba(7,6,13,.08), rgba(7,6,13,.23));
-  animation: installerGlow 9s ease-in-out infinite;
+  /* Neutral glass tint only; don't cast an extra purple glow over the mascot. */
+  background: linear-gradient(180deg, rgba(7,6,13,.015), rgba(7,6,13,.055));
+  animation: none;
 }
 .installer-titlebar {
   height: 35px;
