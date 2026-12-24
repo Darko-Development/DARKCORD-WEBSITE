@@ -3,6 +3,7 @@ const cards = [...document.querySelectorAll('[data-repo]')];
 const syncMessage = document.getElementById('sync-message');
 const lastUpdated = document.getElementById('last-updated');
 const refreshButton = document.getElementById('refresh-releases');
+const LIVE_SNAPSHOT_MAX_AGE_MS = 15 * 60 * 1000;
 let isRefreshing = false;
 let lastRefreshAt = 0;
 
@@ -125,12 +126,90 @@ function setUnavailable(card, message) {
   disableLink(primary, 'Release unavailable');
   setStatus(card, 'CHECK FAILED', 'error');
 }
-async function fetchReleaseSnapshot() {
+async function fetchStaticReleaseSnapshot() {
   const response = await fetch('releases-v2.json', { cache: 'no-store' });
   if (!response.ok) {
     throw new Error(`Release snapshot responded with ${response.status}.`);
   }
   return response.json();
+}
+function liveReleaseSnapshot(release) {
+  return {
+    tag_name: release.tag_name,
+    name: release.name,
+    html_url: release.html_url,
+    published_at: release.published_at,
+    created_at: release.created_at,
+    prerelease: Boolean(release.prerelease),
+    assets: Array.isArray(release.assets)
+      ? release.assets.map(asset => ({
+          name: asset.name,
+          browser_download_url: asset.browser_download_url
+        }))
+      : []
+  };
+}
+async function githubJson(path) {
+  const response = await fetch(`https://api.github.com${path}`, {
+    cache: 'no-store',
+    headers: {
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    }
+  });
+  if (!response.ok) {
+    throw new Error(`GitHub API responded with ${response.status}.`);
+  }
+  return response.json();
+}
+async function fetchLiveRepository(repository) {
+  const base = `/repos/${OWNER}/${repository}`;
+  const releases = await githubJson(`${base}/releases?per_page=1`);
+  const release = Array.isArray(releases) ? releases.find(item => !item.draft) : null;
+  if (release) {
+    return { source: 'release', release: liveReleaseSnapshot(release) };
+  }
+
+  const tags = await githubJson(`${base}/tags?per_page=1`);
+  if (Array.isArray(tags) && tags.length) {
+    return { source: 'tag', tag: { name: tags[0].name } };
+  }
+  return { source: 'empty' };
+}
+async function fetchLiveReleaseSnapshot() {
+  const repositories = await Promise.all(
+    cards.map(card => fetchLiveRepository(card.dataset.repo))
+  );
+  return {
+    generated_at: new Date().toISOString(),
+    repositories: Object.fromEntries(
+      cards.map((card, index) => [card.dataset.repo, repositories[index]])
+    )
+  };
+}
+function isSnapshotStale(snapshot) {
+  const generatedAt = Date.parse(snapshot.generated_at || '');
+  return !Number.isFinite(generatedAt) || Date.now() - generatedAt > LIVE_SNAPSHOT_MAX_AGE_MS;
+}
+async function fetchReleaseSnapshot(forceLive = false) {
+  let staticSnapshot;
+  let staticError;
+  try {
+    staticSnapshot = await fetchStaticReleaseSnapshot();
+  } catch (error) {
+    staticError = error;
+  }
+
+  if (forceLive || !staticSnapshot || isSnapshotStale(staticSnapshot)) {
+    try {
+      return await fetchLiveReleaseSnapshot();
+    } catch (error) {
+      if (staticSnapshot) return staticSnapshot;
+      throw error;
+    }
+  }
+  if (staticSnapshot) return staticSnapshot;
+  throw staticError;
 }
 function loadRepository(card, snapshot) {
   const repo = card.dataset.repo;
@@ -154,7 +233,7 @@ function loadRepository(card, snapshot) {
   setUnavailable(card, 'The release snapshot has an unsupported format.');
   return 'error';
 }
-async function refreshAll() {
+async function refreshAll(forceLive = false) {
   if (isRefreshing) return;
   isRefreshing = true;
   refreshButton.disabled = true;
@@ -168,7 +247,7 @@ async function refreshAll() {
   });
   let snapshot;
   try {
-    snapshot = await fetchReleaseSnapshot();
+    snapshot = await fetchReleaseSnapshot(forceLive);
   } catch (error) {
     cards.forEach(card => setUnavailable(card, error.message));
     syncMessage.textContent = 'The release snapshot is unavailable. Try refreshing shortly.';
@@ -194,7 +273,7 @@ async function refreshAll() {
   refreshButton.innerHTML = 'Refresh <span>↻</span>';
   isRefreshing = false;
 }
-refreshButton.addEventListener('click', refreshAll);
+refreshButton.addEventListener('click', () => refreshAll(true));
 const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.topnav');
 menuToggle.addEventListener('click', () => {

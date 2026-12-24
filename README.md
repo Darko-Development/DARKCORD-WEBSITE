@@ -10,9 +10,9 @@ A no-build static website for the three DARKCORD project repositories. It is des
 
 ## Live release feeds
 
-The Pages workflow generates `releases-v2.json` with GitHub's authenticated workflow token. It checks the newest published release for each repository and falls back to the newest tag. The browser reads only that static snapshot, so visitors never consume the public API rate limit. The workflow refreshes the snapshot every 15 minutes and also runs on pushes. The Refresh control reloads the current snapshot, and an open tab refreshes every 15 minutes.
+The Pages workflow generates `releases-v2.json` with GitHub's authenticated workflow token. It checks the newest published release for each repository and falls back to the newest tag. The browser normally reads that static snapshot; if it is older than 15 minutes, it falls back to GitHub's public API so a newly published release appears without waiting for the next workflow run. The Refresh control always checks the live API, and an open tab refreshes every 15 minutes. The workflow refreshes the snapshot every 15 minutes and also runs on pushes.
 
-This is entirely client-side: no backend, API key, build process, external font, or third-party JavaScript dependency is required. The GitHub API's unauthenticated rate limit applies.
+This is entirely client-side: no backend, API key, build process, external font, or third-party JavaScript dependency is required. Live API checks use GitHub's unauthenticated rate limit.
 
 ## Publish with GitHub Pages
 
